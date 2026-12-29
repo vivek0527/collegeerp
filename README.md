@@ -41,4 +41,4 @@ Run `npm run lint` and `npm run build` before submitting changes. Test authoriza
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) for credential handling and reporting guidance. Do not commit real student records, database exports, credentials or private keys. The presence of authentication libraries and audit models does not constitute a completed security audit.
+Do not commit real student records, database exports, credentials or private keys. The presence of authentication libraries and audit models does not constitute a completed security audit.
