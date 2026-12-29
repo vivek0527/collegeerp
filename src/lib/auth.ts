@@ -1,8 +1,13 @@
 import { SignJWT, jwtVerify } from 'jose';
 import bcrypt from 'bcryptjs';
 
-const SECRET_KEY = process.env.JWT_SECRET || 'super_secret_jwt_token_for_orbya_tech_digital_campus_saas';
-const JWT_SECRET = new TextEncoder().encode(SECRET_KEY);
+function signingKey() {
+  const key = process.env.JWT_SECRET;
+  if (!key || key.length < 32 || /^(generate-a-secure-|super_secret_jwt_token_)/.test(key)) {
+    throw new Error('Configure a private JWT_SECRET of at least 32 characters.');
+  }
+  return new TextEncoder().encode(key);
+}
 
 export interface JWTPayload {
   userId: string;
@@ -20,7 +25,7 @@ export async function signJWT(payload: JWTPayload): Promise<string> {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('24h') // Tokens expire in 24 hours
-    .sign(JWT_SECRET);
+    .sign(signingKey());
 }
 
 /**
@@ -28,7 +33,7 @@ export async function signJWT(payload: JWTPayload): Promise<string> {
  */
 export async function verifyJWT(token: string): Promise<JWTPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, signingKey(), { algorithms: ['HS256'] });
     return payload as unknown as JWTPayload;
   } catch (error) {
     return null;

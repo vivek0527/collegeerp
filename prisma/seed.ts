@@ -22,7 +22,9 @@ async function main() {
   console.log(`College tenant created: ${college.name} (Code: ${college.code})`);
 
   // Hash password for all mock users
-  const passwordHash = await bcrypt.hash('Password123', 10);
+  const seedPassword = process.env.ERP_SEED_PASSWORD;
+  if (!seedPassword || seedPassword.length < 16) throw new Error('Configure ERP_SEED_PASSWORD before seeding.');
+  const passwordHash = await bcrypt.hash(seedPassword, 10);
 
   // 2. Create Users for all 12 roles
   const usersData = [

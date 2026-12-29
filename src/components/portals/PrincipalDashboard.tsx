@@ -309,7 +309,7 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
             id="not-audience"
             value={targetAudience}
             onChange={(e) => setTargetAudience(e.target.value)}
-            style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', background: '#fff', fontSize: '0.85rem' }}
+            style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--bg-card)', fontSize: '0.85rem' }}
           >
             <option value="ALL">All Portals (Students, Parents, Teachers, Management)</option>
             <option value="STUDENTS">Students & Parents Only</option>
@@ -324,12 +324,12 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
             <label style={{
               padding: '10px 16px',
               borderRadius: '8px',
-              background: '#F1F5F9',
-              color: '#334155',
+              background: 'var(--bg-main)',
+              color: 'var(--text-main)',
               fontSize: '0.85rem',
               fontWeight: 600,
               cursor: 'pointer',
-              border: '1px solid #E2E8F0',
+              border: '1px solid var(--border-color)',
               textAlign: 'center',
               flexShrink: 0
             }}>
@@ -341,7 +341,7 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
                 style={{ display: 'none' }}
               />
             </label>
-            <span style={{ fontSize: '0.82rem', color: noticeFileName ? '#0F172A' : '#94A3B8', fontWeight: noticeFileName ? 700 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
+            <span style={{ fontSize: '0.82rem', color: noticeFileName ? 'var(--text-main)' : 'var(--text-light)', fontWeight: noticeFileName ? 700 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
               {noticeFileName || 'No attachment file chosen'}
             </span>
           </div>
@@ -366,8 +366,8 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
       </form>
 
       {/* Active Notices List */}
-      <div style={{ marginTop: '32px', borderTop: '1px solid #E2E8F0', paddingTop: '24px' }}>
-        <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0F172A', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div style={{ marginTop: '32px', borderTop: '1px solid var(--border-color)', paddingTop: '24px' }}>
+        <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <FileText size={16} className="text-primary" />
           <span>Active Campus Broadcast Log</span>
         </h4>
@@ -388,8 +388,8 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
                 notices.map((n) => (
                   <tr key={n.id}>
                     <td style={{ maxWidth: '300px' }}>
-                      <strong style={{ fontSize: '0.9rem', color: '#0B1F3A' }}>{n.title}</strong>
-                      <p style={{ margin: '4px 0 0 0', fontSize: '0.78rem', color: '#64748B', lineHeight: '1.4' }}>
+                      <strong style={{ fontSize: '0.9rem', color: 'var(--accent-ink)' }}>{n.title}</strong>
+                      <p style={{ margin: '4px 0 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
                         {n.content}
                       </p>
                     </td>
@@ -398,11 +398,11 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
                     </td>
                     <td>
                       {n.attachmentUrl ? (
-                        <a href={n.attachmentUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}>
+                        <a href={n.attachmentUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--link)', fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}>
                           📎 View File
                         </a>
                       ) : (
-                        <span style={{ color: '#94A3B8', fontSize: '0.8rem' }}>None</span>
+                        <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>None</span>
                       )}
                     </td>
                     <td style={{ fontSize: '0.8rem' }}>
@@ -414,7 +414,7 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
                     <td style={{ textAlign: 'right' }}>
                       <button
                         onClick={() => handleNoticeDelete(n.id)}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', padding: '4px' }}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', padding: '4px' }}
                         title="Delete notice"
                       >
                         <Trash2 size={16} />
@@ -424,7 +424,7 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', color: '#64748B', padding: '20px' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '20px' }}>
                     No notices currently broadcasted.
                   </td>
                 </tr>
@@ -536,7 +536,7 @@ export default function PrincipalDashboard({ subPage }: { subPage?: string }) {
           {/* Welcome */}
           <div className={styles.welcomeSection}>
             <div className={styles.welcomeText}>
-              <h2>Campus Command Center</h2>
+              <h2>Campus overview</h2>
               <p>Logged in as: <strong>{profile.name}</strong> ({profile.role.replace('_', ' ')})</p>
             </div>
           </div>

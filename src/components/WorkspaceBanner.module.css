@@ -1,0 +1,16 @@
+.banner,.trail {max-width:90rem;margin-inline:auto;box-sizing:border-box;}
+.banner {background:var(--workspace-tone);color:#fff9ed;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(155px,14vw,205px);border-radius:20px;margin-bottom:1.5rem;}
+.intro {padding:clamp(1.2rem,3.2vw,3.4rem);position:relative;z-index:1;max-width:72%;}
+.intro h1 {font:500 clamp(1.95rem,3.6vw,4.1rem)/1 Georgia,serif;letter-spacing:-.05em;}
+.intro a,.trail a,.trail {display:flex;align-items:center;gap:.55rem;}
+.intro a {display:inline-flex;margin-top:1rem;background:#fff7e7;border-radius:40px;color:#24332e;text-decoration:none;padding:.5rem .9rem;font-size:.88rem;font-weight:600;}
+.art {position:absolute;inset:0 0 0 60%;background-image:radial-gradient(#ffffff42 1px,transparent 1px);background-size:11px 11px;display:grid;place-items:center;}
+.art span,.art i,.art b {grid-area:1/1;border:1px solid #ffffff69;}
+.art span {height:190%;aspect-ratio:1;border-radius:50%;} .art i {height:134%;aspect-ratio:1;border-radius:50%;}
+.art b {height:72%;aspect-ratio:1;display:grid;place-items:center;transform:rotate(-9deg);border-radius:45% 45% 14% 14%;background:var(--workspace-tone);box-shadow:7px 7px 0 #ffffff30;}
+.art svg {width:55%;height:55%;}
+.trail {font-size:.86rem;color:var(--text-muted);margin-bottom:1rem;text-transform:capitalize;}
+.trail a {color:var(--accent-ink);text-decoration:none;font-weight:650;}
+@media(max-width:540px){.art{left:74%;}.intro{max-width:78%;}.art b{height:42%;}}
+@media(prefers-reduced-motion:no-preference){.art b {animation:unfold .55s ease-out both;} .intro a:hover svg{transform:translate(2px,-2px);} @keyframes unfold{from{opacity:0;transform:translateY(10px) rotate(0)}to{opacity:1;transform:rotate(-9deg)}}}
+

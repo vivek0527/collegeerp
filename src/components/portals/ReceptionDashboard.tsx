@@ -196,11 +196,11 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
 
   const inputStyle: React.CSSProperties = {
     padding: '10px 12px', borderRadius: '8px',
-    border: '1px solid #E2E8F0', outline: 'none',
+    border: '1px solid var(--border-color)', outline: 'none',
     fontSize: '0.85rem', width: '100%', boxSizing: 'border-box'
   };
   const labelStyle: React.CSSProperties = {
-    fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px', display: 'block'
+    fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '4px', display: 'block'
   };
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
@@ -227,7 +227,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
 
       {/* Tab Navigation */}
       <div style={{
-        display: 'flex', gap: '4px', background: '#F1F5F9',
+        display: 'flex', gap: '4px', background: 'var(--bg-main)',
         padding: '4px', borderRadius: '12px', flexWrap: 'wrap'
       }}>
         {tabs.map(t => (
@@ -240,7 +240,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
               cursor: 'pointer', fontSize: '0.82rem', fontWeight: 700,
               flex: '1 1 auto', justifyContent: 'center',
               background: tab === t.id ? '#fff' : 'transparent',
-              color: tab === t.id ? '#6366F1' : '#64748B',
+              color: tab === t.id ? 'var(--link)' : 'var(--text-muted)',
               boxShadow: tab === t.id ? '0 1px 4px rgba(0,0,0,0.1)' : 'none',
               transition: 'all 0.2s'
             }}
@@ -264,8 +264,8 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
             {regMsg.text && (
               <div style={{
                 padding: '12px 16px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600,
-                background: regMsg.type === 'success' ? '#F0FDF4' : regMsg.type === 'error' ? '#FEF2F2' : '#EFF6FF',
-                color: regMsg.type === 'success' ? '#16A34A' : regMsg.type === 'error' ? '#DC2626' : '#2563EB',
+                background: regMsg.type === 'success' ? 'var(--success-light)' : regMsg.type === 'error' ? 'var(--danger-light)' : 'var(--primary-light)',
+                color: regMsg.type === 'success' ? 'var(--success)' : regMsg.type === 'error' ? 'var(--danger)' : 'var(--link)',
                 border: `1px solid ${regMsg.type === 'success' ? '#DCFCE7' : regMsg.type === 'error' ? '#FEE2E2' : '#BFDBFE'}`
               }}>
                 {regMsg.text}
@@ -277,7 +277,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
               padding: '16px', borderRadius: '10px',
               border: '2px solid #E0E7FF', background: '#F5F3FF'
             }}>
-              <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4338CA', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--link)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 🎓 Student Information
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px' }}>
@@ -295,11 +295,11 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                 </div>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                    <label style={{ ...labelStyle, marginBottom: 0 }}>Password * <span style={{ fontWeight: 400, color: '#94A3B8' }}>(student)</span></label>
+                    <label style={{ ...labelStyle, marginBottom: 0 }}>Password * <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(student)</span></label>
                     <button
                       type="button"
                       onClick={() => setSPassword(generateStrongPassword())}
-                      style={{ background: 'none', border: 'none', color: '#4338CA', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--link)', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
                     >
                       ⚡ Auto-Generate
                     </button>
@@ -317,7 +317,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                     <button
                       type="button"
                       onClick={() => setShowSPwd(!showSPwd)}
-                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#64748B' }}
+                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
                     >
                       <Eye size={16} />
                     </button>
@@ -347,9 +347,9 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
             {/* Parent Section */}
             <div style={{
               padding: '16px', borderRadius: '10px',
-              border: '2px solid #DCFCE7', background: '#F0FDF4'
+              border: '2px solid #DCFCE7', background: 'var(--success-light)'
             }}>
-              <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#15803D', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--success)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 👨‍👩‍👧 Parent / Guardian Information
                 <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#4ADE80', background: '#14532D', padding: '2px 8px', borderRadius: '20px', marginLeft: '4px' }}>
                   Separate Login
@@ -361,7 +361,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                   <input style={inputStyle} value={pName} onChange={e => setPName(e.target.value)} placeholder="Ram Bahadur Thapa" required />
                 </div>
                 <div>
-                  <label style={labelStyle}>Parent Email * <span style={{ fontWeight: 400, color: '#94A3B8' }}>(different from student)</span></label>
+                  <label style={labelStyle}>Parent Email * <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(different from student)</span></label>
                   <input type="email" style={inputStyle} value={pEmail} onChange={e => setPEmail(e.target.value)} placeholder="parent@example.com" required />
                 </div>
                 <div>
@@ -370,11 +370,11 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                 </div>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                    <label style={{ ...labelStyle, marginBottom: 0 }}>Password * <span style={{ fontWeight: 400, color: '#94A3B8' }}>(parent)</span></label>
+                    <label style={{ ...labelStyle, marginBottom: 0 }}>Password * <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(parent)</span></label>
                     <button
                       type="button"
                       onClick={() => setPPassword(generateStrongPassword())}
-                      style={{ background: 'none', border: 'none', color: '#15803D', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--success)', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
                     >
                       ⚡ Auto-Generate
                     </button>
@@ -392,7 +392,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                     <button
                       type="button"
                       onClick={() => setShowPPwd(!showPPwd)}
-                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#64748B' }}
+                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
                     >
                       <Eye size={16} />
                     </button>
@@ -443,14 +443,14 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
               <h3 className={styles.cardTitle}>
                 <Users size={18} className="text-primary" />
                 <span>All Registered Students</span>
-                <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: '12px', background: '#EEF2FF', color: '#4338CA', fontWeight: 700, marginLeft: '6px' }}>
+                <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--link)', fontWeight: 700, marginLeft: '6px' }}>
                   {filteredStudents.length} {filteredStudents.length === 1 ? 'student' : 'students'}
                 </span>
               </h3>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                 {/* Search Input */}
                 <div style={{ position: 'relative', minWidth: '240px' }}>
-                  <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                  <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
                   <input
                     type="text"
                     value={studentSearchQuery}
@@ -459,7 +459,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                     style={{
                       padding: '7px 12px 7px 36px',
                       borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--border-color)',
                       outline: 'none',
                       fontSize: '0.82rem',
                       width: '100%',
@@ -469,19 +469,19 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                   {studentSearchQuery && (
                     <button
                       onClick={() => setStudentSearchQuery('')}
-                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#94A3B8', fontSize: '0.8rem', fontWeight: 700 }}
+                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 700 }}
                     >
                       ✕
                     </button>
                   )}
                 </div>
-                <button onClick={loadStudents} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '8px', border: '1px solid #E2E8F0', background: '#fff', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
+                <button onClick={loadStudents} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
                   <RefreshCw size={14} /> Refresh
                 </button>
               </div>
             </div>
             {studentsLoading ? (
-              <div style={{ textAlign: 'center', padding: '32px', color: '#94A3B8' }}>Loading students...</div>
+              <div style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>Loading students...</div>
             ) : (
               <div className={styles.tableWrapper}>
                 <table className={styles.table}>
@@ -502,18 +502,18 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                       <tr key={s.id || i}>
                         <td><strong>{s.user?.name || s.studentName}</strong></td>
                         <td>{s.rollNumber}</td>
-                        <td style={{ fontSize: '0.8rem', color: '#6366F1', fontWeight: 600 }}>{s.admissionNumber}</td>
+                        <td style={{ fontSize: '0.8rem', color: 'var(--link)', fontWeight: 600 }}>{s.admissionNumber}</td>
                         <td>{s.class?.name} {s.class?.section}</td>
                         <td style={{ fontSize: '0.8rem' }}>{s.user?.email}</td>
                         <td>{s.parent?.user?.name || s.parentName || '—'}</td>
-                        <td style={{ fontWeight: 600, color: '#16A34A' }}>
+                        <td style={{ fontWeight: 600, color: 'var(--success)' }}>
                           {s.parent?.phone || s.parentPhone || '—'}
                         </td>
                         <td style={{ fontSize: '0.8rem' }}>{s.parent?.user?.email || s.parentEmail || '—'}</td>
                       </tr>
                     )) : (
                       <tr>
-                        <td colSpan={8} style={{ textAlign: 'center', color: '#9CA3AF', padding: '28px' }}>
+                        <td colSpan={8} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '28px' }}>
                           {studentSearchQuery ? `No students matching "${studentSearchQuery}"` : 'No students registered yet. Use the Register tab to add students.'}
                         </td>
                       </tr>
@@ -533,11 +533,11 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
           {attendanceSummary && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '12px' }}>
               {[
-                { label: 'Total', value: attendanceSummary.total, color: '#6366F1', bg: '#EEF2FF' },
-                { label: 'Present', value: attendanceSummary.present, color: '#16A34A', bg: '#F0FDF4' },
-                { label: 'Absent', value: attendanceSummary.absent, color: '#DC2626', bg: '#FEF2F2' },
-                { label: 'Late', value: attendanceSummary.late, color: '#D97706', bg: '#FFFBEB' },
-                { label: 'Excused', value: attendanceSummary.excused, color: '#64748B', bg: '#F8FAFC' },
+                { label: 'Total', value: attendanceSummary.total, color: 'var(--link)', bg: '#EEF2FF' },
+                { label: 'Present', value: attendanceSummary.present, color: 'var(--success)', bg: '#F0FDF4' },
+                { label: 'Absent', value: attendanceSummary.absent, color: 'var(--danger)', bg: '#FEF2F2' },
+                { label: 'Late', value: attendanceSummary.late, color: 'var(--warning)', bg: '#FFFBEB' },
+                { label: 'Excused', value: attendanceSummary.excused, color: 'var(--text-muted)', bg: '#F8FAFC' },
               ].map(item => (
                 <div key={item.label} style={{
                   padding: '14px 16px', borderRadius: '10px',
@@ -561,7 +561,7 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                 <select
                   value={attFilter}
                   onChange={e => setAttFilter(e.target.value)}
-                  style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.8rem', fontWeight: 600 }}
+                  style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.8rem', fontWeight: 600 }}
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="PRESENT">✅ Present</option>
@@ -569,13 +569,13 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                   <option value="LATE">⏰ Late</option>
                   <option value="EXCUSED">📋 Excused</option>
                 </select>
-                <button onClick={loadAttendance} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', border: '1px solid #E2E8F0', background: '#fff', cursor: 'pointer', fontSize: '0.8rem' }}>
+                <button onClick={loadAttendance} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', cursor: 'pointer', fontSize: '0.8rem' }}>
                   <RefreshCw size={14} /> Refresh
                 </button>
               </div>
             </div>
             {attendanceLoading ? (
-              <div style={{ textAlign: 'center', padding: '32px', color: '#94A3B8' }}>Loading attendance...</div>
+              <div style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>Loading attendance...</div>
             ) : (
               <div className={styles.tableWrapper}>
                 <table className={styles.table}>
@@ -604,13 +604,13 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                             <StatusIcon s={a.status} /> {a.status}
                           </span>
                         </td>
-                        <td style={{ fontSize: '0.82rem', color: '#475569' }}>
-                          {a.parentName} — <strong style={{ color: '#16A34A' }}>{a.parentPhone}</strong>
+                        <td style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                          {a.parentName} — <strong style={{ color: 'var(--success)' }}>{a.parentPhone}</strong>
                         </td>
                       </tr>
                     )) : (
                       <tr>
-                        <td colSpan={5} style={{ textAlign: 'center', color: '#9CA3AF', padding: '28px' }}>
+                        <td colSpan={5} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '28px' }}>
                           No attendance records found for the selected filter.
                         </td>
                       </tr>
@@ -628,26 +628,26 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{
             padding: '14px 18px', borderRadius: '10px',
-            background: '#FEF2F2', border: '1px solid #FECACA',
+            background: 'var(--danger-light)', border: '1px solid #FECACA',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px'
           }}>
             <div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#DC2626' }}>
+              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--danger)' }}>
                 ❌ {absentList.length} Students Absent Today
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#B91C1C', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--danger)', marginTop: '2px' }}>
                 Contact parents immediately to notify absence
               </div>
             </div>
-            <button onClick={loadAbsent} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', border: '1px solid #FCA5A5', background: '#fff', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
+            <button onClick={loadAbsent} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', border: '1px solid #FCA5A5', background: 'var(--bg-card)', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
               <RefreshCw size={14} /> Refresh
             </button>
           </div>
 
           {absentLoading ? (
-            <div style={{ textAlign: 'center', padding: '32px', color: '#94A3B8' }}>Loading absent list...</div>
+            <div style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>Loading absent list...</div>
           ) : absentList.length === 0 ? (
-            <div className={styles.sectionCard} style={{ textAlign: 'center', padding: '40px', color: '#16A34A' }}>
+            <div className={styles.sectionCard} style={{ textAlign: 'center', padding: '40px', color: 'var(--success)' }}>
               <CheckCircle size={40} style={{ marginBottom: '12px', opacity: 0.6 }} />
               <div style={{ fontWeight: 700, fontSize: '1rem' }}>All students are present today! 🎉</div>
             </div>
@@ -655,31 +655,31 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '14px' }}>
               {absentList.map((a, i) => (
                 <div key={i} style={{
-                  background: '#fff', borderRadius: '12px',
+                  background: 'var(--bg-card)', borderRadius: '12px',
                   border: '1px solid #FEE2E2',
                   padding: '16px 18px',
                   boxShadow: '0 2px 8px rgba(239,68,68,0.08)'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px' }}>
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#1E293B' }}>{a.studentName}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
+                      <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text-main)' }}>{a.studentName}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                         {a.className} &nbsp;|&nbsp; Roll: {a.rollNumber}
                       </div>
                     </div>
                     <span style={{
                       padding: '3px 10px', borderRadius: '20px',
-                      background: '#FEF2F2', color: '#DC2626',
+                      background: 'var(--danger-light)', color: 'var(--danger)',
                       fontSize: '0.72rem', fontWeight: 800
                     }}>ABSENT</span>
                   </div>
 
                   <div style={{
                     padding: '10px 12px', borderRadius: '8px',
-                    background: '#F8FAFC', border: '1px solid #E2E8F0'
+                    background: 'var(--bg-main)', border: '1px solid var(--border-color)'
                   }}>
-                    <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600, marginBottom: '6px' }}>👨‍👩‍👧 Parent / Guardian</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.87rem', color: '#1E293B' }}>{a.parentName}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, marginBottom: '6px' }}>👨‍👩‍👧 Parent / Guardian</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.87rem', color: 'var(--text-main)' }}>{a.parentName}</div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '6px' }}>
                       <a
                         href={`tel:${a.parentPhone}`}
@@ -695,14 +695,14 @@ export default function ReceptionDashboard({ subPage }: { subPage?: string }) {
                       </a>
                       <button
                         onClick={() => navigator.clipboard.writeText(a.parentPhone)}
-                        style={{ background: 'none', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '5px 8px', cursor: 'pointer', color: '#64748B', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        style={{ background: 'none', border: '1px solid var(--border-color)', borderRadius: '6px', padding: '5px 8px', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px' }}
                         title="Copy number"
                       >
                         <Copy size={12} /> Copy
                       </button>
                     </div>
                     {a.parentEmail && a.parentEmail !== '—' && (
-                      <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '6px' }}>{a.parentEmail}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '6px' }}>{a.parentEmail}</div>
                     )}
                   </div>
                 </div>

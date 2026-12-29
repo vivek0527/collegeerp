@@ -1,4 +1,4 @@
-// Prisma schema for ORBYA TECH Digital Campus SaaS
+// Prisma schema for ALGOEVE Digital Campus SaaS
 
 generator client {
   provider = "prisma-client-js"

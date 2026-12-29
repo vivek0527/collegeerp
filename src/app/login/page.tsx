@@ -10,23 +10,23 @@ import {
   Eye,
   EyeOff,
   LogIn,
-  CheckCircle,
+  Landmark,
 } from 'lucide-react';
 
 const DEMO_ACCOUNTS = [
-  { label: 'System Admin', email: 'admin@kmc.edu.np', password: 'Password123', role: 'ADMIN' },
-  { label: 'College Chairperson', email: 'chairperson@kmc.edu.np', password: 'Password123', role: 'CHAIRPERSON' },
-  { label: 'Campus Principal', email: 'principal@kmc.edu.np', password: 'Password123', role: 'PRINCIPAL' },
-  { label: 'Vice Principal', email: 'vp@kmc.edu.np', password: 'Password123', role: 'VICE_PRINCIPAL' },
-  { label: 'Academic Teacher', email: 'teacher@kmc.edu.np', password: 'Password123', role: 'TEACHER' },
-  { label: 'College Student', email: 'student@kmc.edu.np', password: 'Password123', role: 'STUDENT' },
-  { label: 'Student Parent', email: 'parent@kmc.edu.np', password: 'Password123', role: 'PARENT' },
-  { label: 'Accounts Manager', email: 'acchead@kmc.edu.np', password: 'Password123', role: 'ACCOUNTS_HEAD' },
-  { label: 'Accounts Officer', email: 'accofficer@kmc.edu.np', password: 'Password123', role: 'ACCOUNTS_OFFICER' },
-  { label: 'HR Manager', email: 'hr@kmc.edu.np', password: 'Password123', role: 'HR' },
-  { label: 'College Librarian', email: 'librarian@kmc.edu.np', password: 'Password123', role: 'LIBRARIAN' },
-  { label: 'Exam Administrator', email: 'examdept@kmc.edu.np', password: 'Password123', role: 'EXAM_DEPT' },
-  { label: 'Reception Desk', email: 'reception@kmc.edu.np', password: 'Password123', role: 'RECEPTION' },
+  { label: 'System Admin', email: 'admin@kmc.edu.np', role: 'ADMIN' },
+  { label: 'College Chairperson', email: 'chairperson@kmc.edu.np', role: 'CHAIRPERSON' },
+  { label: 'Campus Principal', email: 'principal@kmc.edu.np', role: 'PRINCIPAL' },
+  { label: 'Vice Principal', email: 'vp@kmc.edu.np', role: 'VICE_PRINCIPAL' },
+  { label: 'Academic Teacher', email: 'teacher@kmc.edu.np', role: 'TEACHER' },
+  { label: 'College Student', email: 'student@kmc.edu.np', role: 'STUDENT' },
+  { label: 'Student Parent', email: 'parent@kmc.edu.np', role: 'PARENT' },
+  { label: 'Accounts Manager', email: 'acchead@kmc.edu.np', role: 'ACCOUNTS_HEAD' },
+  { label: 'Accounts Officer', email: 'accofficer@kmc.edu.np', role: 'ACCOUNTS_OFFICER' },
+  { label: 'HR Manager', email: 'hr@kmc.edu.np', role: 'HR' },
+  { label: 'College Librarian', email: 'librarian@kmc.edu.np', role: 'LIBRARIAN' },
+  { label: 'Exam Administrator', email: 'examdept@kmc.edu.np', role: 'EXAM_DEPT' },
+  { label: 'Reception Desk', email: 'reception@kmc.edu.np', role: 'RECEPTION' },
 ];
 
 export default function LoginPage() {
@@ -43,7 +43,7 @@ export default function LoginPage() {
     if (!isNaN(selectedIndex)) {
       const selected = DEMO_ACCOUNTS[selectedIndex];
       setEmail(selected.email);
-      setPassword(selected.password);
+      setPassword('');
       setError('');
     } else {
       setEmail('');
@@ -86,79 +86,39 @@ export default function LoginPage() {
 
   return (
     <div className={styles.splitWrapper}>
-      {/* LEFT SIDE (55%): Modern University Visuals & Branding */}
       <div className={styles.visualPane}>
-        <div className={styles.visualOverlay}>
-          <div className={styles.overlayContent}>
-            {/* Branding Logo */}
-            <div className={styles.leftBrandBadge}>
-              ORBYA TECH
-            </div>
-            
-            {/* Title & Subtitle */}
-            <div className={styles.visualTextContainer}>
-              <h1 className={styles.headline}>
-                Empowering the Future<br />of Digital Education
-              </h1>
-              <p className={styles.subtitle}>
-                One intelligent platform connecting students, teachers and institutions.
-              </p>
-            </div>
-
-            {/* Feature bullets */}
-            <div className={styles.bulletList}>
-              <div className={styles.bulletItem}>
-                <CheckCircle size={18} className={styles.bulletCheck} />
-                <span>Smart Attendance</span>
-              </div>
-              <div className={styles.bulletItem}>
-                <CheckCircle size={18} className={styles.bulletCheck} />
-                <span>Digital Exams</span>
-              </div>
-              <div className={styles.bulletItem}>
-                <CheckCircle size={18} className={styles.bulletCheck} />
-                <span>Secure Communication</span>
-              </div>
-              <div className={styles.bulletItem}>
-                <CheckCircle size={18} className={styles.bulletCheck} />
-                <span>Complete Campus Management</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <Link href="/" className={styles.brand}><Landmark size={24} /> Algoeve</Link>
+        <div className={styles.campusArt} role="img" aria-label="Illustrated college courtyard" />
       </div>
-
-      {/* RIGHT SIDE (45%): Clean Authentication Sidebar Panel */}
       <div className={styles.formPane}>
         <div className={styles.formContentBox}>
           {/* Logo brand & tagging */}
           <div className={styles.rightLogoBlock}>
-            <div className={styles.rightBrandBadge}>
-              OB
-            </div>
-            <h2 className={styles.rightWelcomeTitle}>Welcome Back</h2>
-            <p className={styles.rightWelcomeSubtitle}>Sign in to your Digital Campus</p>
+            <Link href="/" className={styles.backLink}>Back to campus</Link>
+            <h1 className={styles.rightWelcomeTitle}>Sign in.</h1>
+            <p className={styles.rightWelcomeSubtitle}>Use your college email to open your portal.</p>
           </div>
 
           <form onSubmit={handleSubmit} className={styles.form}>
-            {error && <div className={styles.error}>{error}</div>}
+            {error && <div role="alert" className={styles.error}>{error}</div>}
 
-            {/* Quick Demo Pre-fill selector */}
+            {process.env.NODE_ENV !== 'production' && (
             <div className={styles.inputGroup}>
+              <label htmlFor="demo-selector">Sample account</label>
               <select
                 id="demo-selector"
                 onChange={handleDemoSelect}
                 className={styles.selectInput}
                 defaultValue=""
               >
-                <option value="">-- Role-Based Quick Prefill --</option>
+                <option value="">Choose an account</option>
                 {DEMO_ACCOUNTS.map((account, idx) => (
                   <option key={account.email} value={idx}>
-                    {account.label} ({account.role})
+                    {account.label}
                   </option>
                 ))}
               </select>
-            </div>
+            </div>)}
 
             {/* Username field */}
             <div className={styles.inputWrapper}>
@@ -168,7 +128,7 @@ export default function LoginPage() {
               <input
                 id="email-input"
                 type="email"
-                placeholder="Username / Email"
+                aria-label="College email" autoComplete="username" placeholder="College email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={styles.textInput}
@@ -185,19 +145,19 @@ export default function LoginPage() {
               <input
                 id="password-input"
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Password"
+                aria-label="Password" autoComplete="current-password" placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className={styles.textInput}
                 disabled={loading}
                 required
               />
-              <div
+              <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'}
                 className={styles.passwordToggle}
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </div>
+              </button>
             </div>
 
             {/* Remember Me and Forgot Password Action Bar */}
@@ -230,10 +190,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Footer powered branding */}
-          <footer className={styles.poweredFooter}>
-            Powered by ORBYA TECH
-          </footer>
+
         </div>
       </div>
     </div>

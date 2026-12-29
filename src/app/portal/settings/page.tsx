@@ -21,7 +21,7 @@ function PasswordStrengthBar({ password }: { password: string }) {
         {[1, 2, 3, 4].map(i => (
           <div key={i} style={{
             flex: 1, height: 4, borderRadius: 4,
-            backgroundColor: i <= score ? colors[score] : '#E2E8F0',
+            backgroundColor: i <= score ? colors[score] : 'var(--border-color)',
             transition: 'background-color 0.3s ease',
           }} />
         ))}
@@ -38,7 +38,7 @@ function PasswordStrengthBar({ password }: { password: string }) {
               ? <CheckCircle size={12} color="#10B981" />
               : <div style={{ width: 12, height: 12, borderRadius: '50%', border: '1.5px solid #CBD5E1' }} />
             }
-            <span style={{ fontSize: '0.72rem', color: c.ok ? '#10B981' : '#94A3B8', fontWeight: 500 }}>
+            <span style={{ fontSize: '0.72rem', color: c.ok ? 'var(--success)' : 'var(--text-light)', fontWeight: 500 }}>
               {c.label}
             </span>
           </div>
@@ -57,7 +57,7 @@ function FieldInput({
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <label htmlFor={id} style={{ fontSize: '0.82rem', fontWeight: 700, color: '#374151', letterSpacing: '0.2px' }}>
+      <label htmlFor={id} style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '0.2px' }}>
         {label}
       </label>
       <div style={{ position: 'relative' }}>
@@ -73,7 +73,7 @@ function FieldInput({
             border: '1.5px solid #E2E8F0',
             borderRadius: 10,
             fontSize: '0.9rem',
-            color: '#0F172A',
+            color: 'var(--text-main)',
             outline: 'none',
             boxSizing: 'border-box',
             background: '#FAFBFC',
@@ -87,7 +87,7 @@ function FieldInput({
           onClick={onToggle}
           style={{
             position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
-            background: 'none', border: 'none', cursor: 'pointer', color: '#94A3B8', padding: 0,
+            background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: 0,
           }}
         >
           {show ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -209,10 +209,10 @@ function AccountSettingsPage() {
             <ShieldCheck size={22} color="#fff" />
           </div>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.4px' }}>
+            <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.4px' }}>
               Account Settings
             </h1>
-            <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748B', fontWeight: 500 }}>
+            <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 500 }}>
               Change your login password
             </p>
           </div>
@@ -221,8 +221,8 @@ function AccountSettingsPage() {
 
       {/* Profile Picture Card */}
       <div style={{
-        background: '#ffffff',
-        border: '1px solid #E2E8F0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-color)',
         borderRadius: 20,
         padding: '32px',
         boxShadow: '0 4px 24px rgba(0,0,0,0.04)',
@@ -230,7 +230,7 @@ function AccountSettingsPage() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24 }}>
           <Camera size={16} color="#2563EB" />
-          <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0F172A' }}>Profile Picture</span>
+          <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)' }}>Profile Picture</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
@@ -268,12 +268,12 @@ function AccountSettingsPage() {
               <label style={{
                 padding: '9px 16px',
                 borderRadius: 8,
-                background: '#F1F5F9',
-                color: '#334155',
+                background: 'var(--bg-main)',
+                color: 'var(--text-main)',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--border-color)',
                 textAlign: 'center',
                 transition: 'background 0.2s'
               }}>
@@ -306,7 +306,7 @@ function AccountSettingsPage() {
                 </button>
               )}
             </div>
-            <p style={{ margin: 0, fontSize: '0.75rem', color: '#64748B' }}>
+            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
               Supported formats: JPG, PNG. Max size: 400KB.
             </p>
           </div>
@@ -319,7 +319,7 @@ function AccountSettingsPage() {
             gap: 10,
             padding: '12px 16px',
             borderRadius: 10,
-            background: uploadResult.type === 'success' ? '#F0FDF4' : '#FEF2F2',
+            background: uploadResult.type === 'success' ? 'var(--success-light)' : 'var(--danger-light)',
             border: `1px solid ${uploadResult.type === 'success' ? '#BBF7D0' : '#FECACA'}`,
             marginTop: '20px'
           }}>
@@ -328,7 +328,7 @@ function AccountSettingsPage() {
             ) : (
               <AlertCircle size={16} color="#EF4444" />
             )}
-            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: uploadResult.type === 'success' ? '#065F46' : '#991B1B' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: uploadResult.type === 'success' ? 'var(--success)' : 'var(--danger)' }}>
               {uploadResult.msg}
             </span>
           </div>
@@ -337,15 +337,15 @@ function AccountSettingsPage() {
 
       {/* Card */}
       <div style={{
-        background: '#ffffff',
-        border: '1px solid #E2E8F0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-color)',
         borderRadius: 20,
         padding: '32px',
         boxShadow: '0 4px 24px rgba(0,0,0,0.04)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24 }}>
           <Lock size={16} color="#2563EB" />
-          <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0F172A' }}>Change Password</span>
+          <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)' }}>Change Password</span>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -359,7 +359,7 @@ function AccountSettingsPage() {
             placeholder="Enter your current password"
           />
 
-          <div style={{ height: 1, background: '#F1F5F9' }} />
+          <div style={{ height: 1, background: 'var(--bg-main)' }} />
 
           <FieldInput
             id="new-password"
@@ -388,8 +388,8 @@ function AccountSettingsPage() {
           {confirmPw && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               {newPw === confirmPw
-                ? <><CheckCircle size={14} color="#10B981" /><span style={{ fontSize: '0.75rem', color: '#10B981', fontWeight: 600 }}>Passwords match</span></>
-                : <><AlertCircle size={14} color="#EF4444" /><span style={{ fontSize: '0.75rem', color: '#EF4444', fontWeight: 600 }}>Passwords do not match</span></>
+                ? <><CheckCircle size={14} color="#10B981" /><span style={{ fontSize: '0.75rem', color: 'var(--success)', fontWeight: 600 }}>Passwords match</span></>
+                : <><AlertCircle size={14} color="#EF4444" /><span style={{ fontSize: '0.75rem', color: 'var(--danger)', fontWeight: 600 }}>Passwords do not match</span></>
               }
             </div>
           )}
@@ -399,14 +399,14 @@ function AccountSettingsPage() {
             <div style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '12px 16px', borderRadius: 10,
-              background: result.type === 'success' ? '#F0FDF4' : '#FEF2F2',
+              background: result.type === 'success' ? 'var(--success-light)' : 'var(--danger-light)',
               border: `1px solid ${result.type === 'success' ? '#BBF7D0' : '#FECACA'}`,
             }}>
               {result.type === 'success'
                 ? <CheckCircle size={16} color="#10B981" />
                 : <AlertCircle size={16} color="#EF4444" />
               }
-              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: result.type === 'success' ? '#065F46' : '#991B1B' }}>
+              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: result.type === 'success' ? 'var(--success)' : 'var(--danger)' }}>
                 {result.msg}
               </span>
             </div>
@@ -439,11 +439,11 @@ function AccountSettingsPage() {
       {/* Security tip */}
       <div style={{
         marginTop: 16, padding: '12px 16px', borderRadius: 10,
-        background: '#F8FAFC', border: '1px solid #E2E8F0',
+        background: 'var(--bg-main)', border: '1px solid var(--border-color)',
         display: 'flex', gap: 10, alignItems: 'flex-start',
       }}>
         <ShieldCheck size={15} color="#64748B" style={{ marginTop: 1, flexShrink: 0 }} />
-        <p style={{ margin: 0, fontSize: '0.75rem', color: '#64748B', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
           <strong>Security tip:</strong> Use a unique password with a mix of uppercase letters, numbers,
           and special characters. Never share your password with anyone.
         </p>

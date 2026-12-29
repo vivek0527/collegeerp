@@ -458,7 +458,7 @@ export default function StaffDashboard({ subPage }: { subPage?: string }) {
           {/* Header */}
           <div className={styles.welcomeSection}>
             <div className={styles.welcomeText}>
-              <h2>Campus Administrative Operations</h2>
+              <h2>Department overview</h2>
               <p>Logged in as: <strong>{profile.name}</strong> ({role.replace('_', ' ')})</p>
             </div>
           </div>

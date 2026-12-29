@@ -427,7 +427,7 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
                     href={n.attachmentUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ fontSize: '0.8rem', color: '#2563EB', fontWeight: 700, textDecoration: 'none' }}
+                    style={{ fontSize: '0.8rem', color: 'var(--link)', fontWeight: 700, textDecoration: 'none' }}
                   >
                     📎 Open Attachment File
                   </a>
@@ -589,11 +589,11 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Select Course Subject *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Select Course Subject *</label>
                 <select
                   value={materialSubjectId}
                   onChange={(e) => setMaterialSubjectId(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', background: '#fff', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--bg-card)', fontSize: '0.85rem' }}
                 >
                   {allSubjects.map((sub: any) => (
                     <option key={sub.id} value={sub.id}>{sub.name} ({sub.code})</option>
@@ -602,28 +602,28 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Material Reference Name *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Material Reference Name *</label>
                 <input
                   type="text"
                   placeholder="e.g. Calculus Derivatives Sheet"
                   value={materialTitle}
                   onChange={(e) => setMaterialTitle(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Select File from Device *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Select File from Device *</label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <label style={{
                     padding: '10px 16px',
                     borderRadius: '8px',
-                    background: '#F1F5F9',
-                    color: '#334155',
+                    background: 'var(--bg-main)',
+                    color: 'var(--text-main)',
                     fontSize: '0.85rem',
                     fontWeight: 600,
                     cursor: 'pointer',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--border-color)',
                     textAlign: 'center',
                     flexShrink: 0
                   }}>
@@ -635,7 +635,7 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
                       style={{ display: 'none' }}
                     />
                   </label>
-                  <span style={{ fontSize: '0.82rem', color: fileName ? '#0F172A' : '#94A3B8', fontWeight: fileName ? 700 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
+                  <span style={{ fontSize: '0.82rem', color: fileName ? 'var(--text-main)' : 'var(--text-light)', fontWeight: fileName ? 700 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
                     {fileName || 'No file chosen'}
                   </span>
                 </div>
@@ -643,20 +643,20 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Description / Teacher Notes</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Description / Teacher Notes</label>
               <textarea
                 placeholder="Optional instructions or details for students registered under your course..."
                 value={materialDesc}
                 onChange={(e) => setMaterialDesc(e.target.value)}
-                style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem', minHeight: '60px', resize: 'vertical' }}
+                style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem', minHeight: '60px', resize: 'vertical' }}
               />
             </div>
 
             {uploadMsg.text && (
               <div style={{
                 padding: '10px 14px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 600,
-                background: uploadMsg.type === 'success' ? '#F0FDF4' : '#FEF2F2',
-                color: uploadMsg.type === 'success' ? '#16A34A' : '#EF4444',
+                background: uploadMsg.type === 'success' ? 'var(--success-light)' : 'var(--danger-light)',
+                color: uploadMsg.type === 'success' ? 'var(--success)' : 'var(--danger)',
                 border: `1px solid ${uploadMsg.type === 'success' ? '#DCFCE7' : '#FEE2E2'}`
               }}>
                 {uploadMsg.text}
@@ -702,7 +702,7 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
                     <tr key={mat.id}>
                       <td><span className="badge badge-primary">{mat.subject?.name || 'Mathematics'}</span></td>
                       <td>
-                        <a href={mat.fileUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', fontWeight: 700, textDecoration: 'none' }}>
+                        <a href={mat.fileUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--link)', fontWeight: 700, textDecoration: 'none' }}>
                           {mat.title}
                         </a>
                       </td>
@@ -711,7 +711,7 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
                       <td style={{ textAlign: 'right' }}>
                         <button
                           onClick={() => handleMaterialDelete(mat.id)}
-                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', padding: '4px' }}
+                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', padding: '4px' }}
                           title="Delete material"
                         >
                           <Trash2 size={16} />
@@ -764,7 +764,7 @@ export default function TeacherDashboard({ subPage }: { subPage?: string }) {
           {/* Header */}
           <div className={styles.welcomeSection}>
             <div className={styles.welcomeText}>
-              <h2>Respected Teacher, {profile.name}</h2>
+              <h2>{profile.name}</h2>
               <p>Employee ID: {teacher?.employeeId || 'EMP-TCH-01'} | Department: Mathematics & Sciences</p>
             </div>
           </div>

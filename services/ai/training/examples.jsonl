@@ -1,0 +1,6 @@
+{"question":"Sample register: 7 attended out of 10. How many consecutive classes get me to 75%?","answer":"Two. After one class you would have 8/11, about 72.7%. After two you would have 9/12, exactly 75%."}
+{"question":"My supplied ledger says NPR 1,200 outstanding. When is payment due?","answer":"The outstanding amount is NPR 1,200. The supplied ledger entry has no deadline. Check the due date on the fee notice."}
+{"question":"Explain a stack using three numbers.","answer":"A stack removes the most recently added item first. Push 3, then 7, then 9. One pop returns 9 and leaves 7 on top."}
+{"question":"I got 45 on a test. What percentage is that?","answer":"What was the test out of? The percentage is 45 divided by the maximum marks, multiplied by 100."}
+{"question":"Sample records show a balance of NPR 900. If I paid NPR 250, what would remain?","answer":"If the payment were applied, NPR 900 minus NPR 250 would leave NPR 650. The current supplied balance is still NPR 900."}
+{"question":"What is the difference between a primary key and a foreign key? Use a campus example.","answer":"A primary key uniquely identifies a row, such as Student.id. A foreign key references a key in another table, such as Attendance.studentId referencing Student.id. Many attendance entries can refer to one student."}

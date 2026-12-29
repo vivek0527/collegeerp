@@ -1,0 +1,31 @@
+.assistant { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 45; color: var(--text-main); }
+.assistant button { font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.assistant button:disabled { opacity: .5; cursor: default; }
+.assistant :is(button, textarea, summary):focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.launcher, .composer button { background: var(--bg-sidebar); color: white; border: 0; padding: .68rem 1rem; border-radius: .8rem; font-weight: 600; }
+.launcher { box-shadow: var(--shadow-premium); }
+.panel { display: flex; flex-direction: column; width: min(28rem, calc(100vw - 2rem)); max-height: min(84dvh, 48rem); overflow: auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1rem; box-shadow: 0 12px 48px rgba(15,23,42,.18); }
+.header { background: var(--bg-main); display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border-color); }
+.mark { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .7rem; background: var(--bg-sidebar); color: white; }
+.header h2 { font-size: 1.14rem; line-height: 1.4; letter-spacing: -.025em; }
+.panel small { font-size: .78rem; color: var(--text-muted); }
+.close { margin-left: auto; padding: .5rem; border: 0; border-radius: .5rem; color: var(--text-muted); background: transparent; }
+.records { display: flex; gap: .5rem; flex-wrap: wrap; }
+.records button { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: .6rem; color: var(--text-main); padding: .55rem .8rem; font-size: .86rem; }
+.records button:hover, .close:hover { background: var(--bg-main); }
+.feed { padding: 1rem 1.2rem; overflow-y: auto; min-height: 5rem; overscroll-behavior: contain; }
+.feed article { margin-top: .9rem; }
+.user { padding: .65rem .85rem; border-radius: .8rem; background: var(--bg-main); margin-left: 1.5rem; }
+.feed p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin: .2rem 0; }
+.status { padding: .6rem .2rem; color: var(--text-muted); }
+.composer { margin: .25rem .85rem .85rem; border: 1px solid var(--border-color); border-radius: .85rem; padding: .5rem; display: flex; gap: .65rem; align-items: flex-end; }
+.composer textarea { flex: 1; min-width: 0; border: 0; padding: .4rem; font: inherit; color: inherit; background: transparent; resize: none; }
+.composer button { padding: .6rem .8rem; font-size: .85rem; }
+@media (max-height: 540px) { .panel { max-height: 92dvh; } .feed { flex-shrink: 0; max-height: 35dvh; } }
+
+.suggestions { display: grid; gap: .45rem; margin-bottom: .8rem; }
+.suggestionBar { display: flex; align-items: center; justify-content: space-between; font-size: .85rem; }
+.suggestionBar button { background: transparent; border: 0; color: var(--text-muted); text-decoration: underline; padding: .4rem; }
+.assistant .suggestion { justify-content: space-between; text-align: left; padding: .75rem; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: .65rem; font-size: .9rem; }
+.suggestion svg { flex-shrink: 0; transform: rotate(45deg); }
+

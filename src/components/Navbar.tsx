@@ -8,7 +8,7 @@ import { useTheme } from './ThemeContext';
 import { useDate } from './DateContext';
 import { useSidebar } from './SidebarContext';
 import {
-  Sun, Moon, CalendarDays, ToggleLeft, ToggleRight,
+  Sun, Moon, CalendarDays,
   Menu, ChevronDown, GraduationCap, ClipboardList, BookOpen,
   Users, FileText, Bell, CreditCard, AlertCircle, BarChart2,
   CalendarCheck, UserCheck, MessageSquare, Award, LayoutDashboard,
@@ -109,7 +109,7 @@ const ROLE_MENU: Record<string, { label: string; path: string; icon: React.Eleme
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const { dateMode, toggleDateMode } = useDate();
+  const { dateMode, setDateMode } = useDate();
   const { toggleSidebar, closeSidebar } = useSidebar();
   const router = useRouter();
 
@@ -210,10 +210,11 @@ export default function Navbar() {
           <span>{getCalendarDisplay() || 'Loading dates...'}</span>
         </div>
 
-        <button onClick={toggleDateMode} className={styles.calendarToggle}>
-          {dateMode === 'AD' ? <ToggleLeft size={20} /> : <ToggleRight size={20} />}
-          <span>Mode: {dateMode}</span>
-        </button>
+        <div className={styles.calendarSwitch} role="group" aria-label="Calendar system">
+          {(['AD', 'BS'] as const).map(mode => <button key={mode} type="button"
+            aria-label={mode === 'AD' ? 'Gregorian calendar' : 'Bikram Sambat calendar'}
+            aria-pressed={dateMode === mode} onClick={() => setDateMode(mode)}>{mode}</button>)}
+          </div>
 
         <button onClick={toggleTheme} className={styles.themeToggle} aria-label="Toggle Theme">
           {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}

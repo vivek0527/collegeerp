@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { useSidebar } from './SidebarContext';
 import styles from './Sidebar.module.css';
+import { useDate } from './DateContext';
+import { adToBs } from '@/lib/dateConverter';
 import {
   LayoutDashboard,
   UserCheck,
@@ -34,6 +37,8 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ user, isOpen = true }: SidebarProps) {
+  const { dateMode } = useDate();
+  const { closeSidebar } = useSidebar();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -154,7 +159,7 @@ export default function Sidebar({ user, isOpen = true }: SidebarProps) {
         const rootPath = role === 'PRINCIPAL' ? '/portal/principal' : '/portal/vp';
         return [
           {
-            title: 'Acdemics & Audit',
+            title: 'Academics & Audit',
             items: [
               { label: 'Overview', path: rootPath, icon: LayoutDashboard },
               { label: 'Academic Audit', path: `${rootPath}/academics`, icon: GraduationCap },
@@ -175,21 +180,21 @@ export default function Sidebar({ user, isOpen = true }: SidebarProps) {
           {
             title: 'Accounts Desk',
             items: [
-              { label: 'Financials Overview', path: '/portal/accounts', icon: LayoutDashboard },
-              { label: 'Payment Desk', path: '/portal/accounts/payments', icon: CreditCard },
+              { label: 'Financials Overview', path: `/portal/${role === 'ACCOUNTS_HEAD' ? 'accounts-head' : 'accounts-officer'}`, icon: LayoutDashboard },
+              { label: 'Payment Desk', path: `/portal/${role === 'ACCOUNTS_HEAD' ? 'accounts-head' : 'accounts-officer'}/payments`, icon: CreditCard },
             ],
           },
           {
             title: 'Structure & Payroll',
             items: [
-              { label: 'Fee Structure', path: '/portal/accounts/structures', icon: Settings },
-              { label: 'Salary Management', path: '/portal/accounts/salaries', icon: DollarSign },
+              { label: 'Fee Structure', path: `/portal/${role === 'ACCOUNTS_HEAD' ? 'accounts-head' : 'accounts-officer'}/structures`, icon: Settings },
+              { label: 'Salary Management', path: `/portal/${role === 'ACCOUNTS_HEAD' ? 'accounts-head' : 'accounts-officer'}/salaries`, icon: DollarSign },
             ],
           },
           {
             title: 'Communication',
             items: [
-              { label: 'Notices', path: '/portal/accounts/notices', icon: Bell },
+              { label: 'Notices', path: `/portal/${role === 'ACCOUNTS_HEAD' ? 'accounts-head' : 'accounts-officer'}/notices`, icon: Bell },
             ],
           },
         ];
@@ -398,22 +403,34 @@ export default function Sidebar({ user, isOpen = true }: SidebarProps) {
 
   return (
     <aside
-      className={styles.sidebar}
+      className={styles.sidebar} inert={!isOpen}
       style={{
         transform: isOpen ? 'translateX(0)' : 'translateX(-260px)',
         transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)',
         willChange: 'transform',
       }}
     >
-      {/* Real Dynamic Calendar Widget */}
-      <div className={styles.calendarWidget}>
+      <div className={styles.identity}><GraduationCap size={25} aria-hidden="true" /><div><strong>Algoeve</strong><small>{user.role.toLowerCase().replaceAll('_', ' ')} portal</small></div></div>
+      <nav className={styles.menu} aria-label="Portal navigation">
+        {menuCategories.map(category => <div key={category.title} className={styles.menuGroup}>
+          <h2 className={styles.groupTitle}>{category.title}</h2>
+          {category.items.map(({ path, label, icon: Icon }) => <Link key={path} href={path}
+            className={styles.menuItem} aria-current={pathname === path ? 'page' : undefined}
+            onClick={() => { if (window.matchMedia('(max-width: 760px)').matches) closeSidebar(); }}>
+            <Icon size={17} aria-hidden="true" />{label}
+          </Link>)}
+        </div>)}
+      </nav>
+      <section className={styles.calendarWidget} aria-label="Campus calendar">
         <div className={styles.calHeader}>
-          <span onClick={handlePrevMonth} style={{ cursor: 'pointer', padding: '0 4px', fontWeight: 'bold' }}>&lt;</span>
-          <span style={{ fontWeight: '600' }}>{monthNames[month]} {year}</span>
-          <span onClick={handleNextMonth} style={{ cursor: 'pointer', padding: '0 4px', fontWeight: 'bold' }}>&gt;</span>
+          <button type="button" onClick={handlePrevMonth} aria-label="Previous month">‹</button>
+          <strong aria-live="polite">{monthNames[month]} {year}</strong>
+          <button type="button" onClick={handleNextMonth} aria-label="Next month">›</button>
         </div>
         
-        {/* Day label headers */}
+        <div className={styles.calendarTools}><span>{dateMode === 'BS' ? 'Gregorian month · BS dates' : 'Gregorian calendar'}</span>
+            <button type="button" onClick={() => { setViewDate(today); setSelectedDate(today); }}>Today</button></div>
+          {/* Day label headers */}
         <div className={styles.calDaysRow}>
           <span>Mon</span>
           <span>Tue</span>
@@ -442,18 +459,19 @@ export default function Sidebar({ user, isOpen = true }: SidebarProps) {
             }
 
             return (
-              <span
+              <button type="button"
                 key={idx}
                 className={cellClass}
-                style={{ cursor: 'pointer' }}
-                onClick={() => setSelectedDate(cell.date)}
+                aria-label={cell.date.toDateString()} aria-current={isCurrentToday ? 'date' : undefined} aria-pressed={isSelected}
+                onClick={() => { setSelectedDate(cell.date); setViewDate(cell.date); }}
               >
                 {cell.dayNum}
-              </span>
+                {dateMode === 'BS' && <small>{adToBs(cell.date).day}</small>}
+              </button>
             );
           })}
         </div>
-      </div>
+      </section>
 
 
 

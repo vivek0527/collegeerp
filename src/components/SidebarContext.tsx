@@ -23,7 +23,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
   // Read persisted value after mount (avoid SSR mismatch)
   useEffect(() => {
     const stored = localStorage.getItem('sidebar_open');
-    if (stored !== null) setSidebarOpen(stored === 'true');
+    setSidebarOpen(!window.matchMedia('(max-width: 760px)').matches && stored !== 'false');
   }, []);
 
   const set = (val: boolean) => {

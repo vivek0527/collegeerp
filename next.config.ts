@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Build a new release alongside the directory used by a running local server.
+  distDir: process.env.ERP_PARALLEL_BUILD === "true" ? ".next/release" : ".next",
 };
 
 export default nextConfig;

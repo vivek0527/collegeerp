@@ -22,17 +22,5 @@
     "teacherId": "mock-teacher-id",
     "teacherName": "Mr. Santosh Dahal",
     "createdAt": "2026-07-02T06:39:42.974Z"
-  },
-  {
-    "id": "local-1782974669434",
-    "title": "derivetive assignment ",
-    "description": "complete the assignment by tommorow",
-    "fileUrl": "/uploads/Executive_Summary__2_-1782974669426.pdf",
-    "subjectId": "mock-subject-id",
-    "subjectName": "Mathematics",
-    "subjectCode": "MTH-111",
-    "teacherId": "mock-teacher-id",
-    "teacherName": "Mr. Santosh Dahal",
-    "createdAt": "2026-07-02T06:44:29.434Z"
   }
 ]

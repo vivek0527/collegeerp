@@ -398,7 +398,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
             onChange={(e) => setFeeQuery(e.target.value)}
             style={{
               padding: '8px 14px',
-              border: '1px solid #e5e7eb',
+              border: '1px solid var(--border-color)',
               borderRadius: '4px',
               fontSize: '0.85rem',
               width: '100%',
@@ -439,7 +439,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', color: '#9ca3af', padding: '20px' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '20px' }}>
                     No matching student billing accounts found.
                   </td>
                 </tr>
@@ -554,8 +554,8 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
           {structMsg.text && (
             <div style={{
               padding: '10px 14px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 600,
-              background: structMsg.type === 'success' ? '#F0FDF4' : '#FEF2F2',
-              color: structMsg.type === 'success' ? '#16A34A' : '#EF4444',
+              background: structMsg.type === 'success' ? 'var(--success-light)' : 'var(--danger-light)',
+              color: structMsg.type === 'success' ? 'var(--success)' : 'var(--danger)',
               border: `1px solid ${structMsg.type === 'success' ? '#DCFCE7' : '#FEE2E2'}`
             }}>
               {structMsg.text}
@@ -563,35 +563,35 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
           )}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Fee Structure Title *</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Fee Structure Title *</label>
               <input
                 type="text"
                 placeholder="e.g. Tuition Fee - Shrawan 2083"
                 value={structTitle}
                 onChange={(e) => setStructTitle(e.target.value)}
-                style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 required
               />
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Billing Amount (NPR) *</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Billing Amount (NPR) *</label>
               <input
                 type="number"
                 placeholder="e.g. 8500"
                 value={structAmount}
                 onChange={(e) => setStructAmount(e.target.value)}
-                style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 required
               />
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Target Class Section *</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Target Class Section *</label>
               <select
                 value={structClassId}
                 onChange={(e) => setStructClassId(e.target.value)}
-                style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', background: '#fff', fontSize: '0.85rem' }}
+                style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--bg-card)', fontSize: '0.85rem' }}
               >
                 <option value="ALL">All Enrolled Classes</option>
                 <option value="mock-class-id">Grade 11 Science-A</option>
@@ -600,12 +600,12 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Payment Due Date (BS Format) *</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Payment Due Date (BS Format) *</label>
               <input
                 type="text"
                 value={structDueDateBS}
                 onChange={(e) => setStructDueDateBS(e.target.value)}
-                style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 required
               />
             </div>
@@ -686,24 +686,24 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
             {salMsg.text && (
               <div style={{
                 padding: '10px 14px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 600,
-                background: salMsg.type === 'success' ? '#F0FDF4' : '#FEF2F2',
-                color: salMsg.type === 'success' ? '#16A34A' : '#EF4444',
+                background: salMsg.type === 'success' ? 'var(--success-light)' : 'var(--danger-light)',
+                color: salMsg.type === 'success' ? 'var(--success)' : 'var(--danger)',
                 border: `1px solid ${salMsg.type === 'success' ? '#DCFCE7' : '#FEE2E2'}`
               }}>
                 {salMsg.text}
               </div>
             )}
             
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#334155', borderBottom: '1px solid #F1F5F9', paddingBottom: '6px', margin: '4px 0' }}>
+            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)', borderBottom: '1px solid #F1F5F9', paddingBottom: '6px', margin: '4px 0' }}>
               1. Salary Base & Allowances
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Select Faculty / Employee *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Select Faculty / Employee *</label>
                 <select
                   value={salUserId}
                   onChange={(e) => setSalUserId(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', background: '#fff', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--bg-card)', fontSize: '0.85rem' }}
                 >
                   <option value="mock-teacher-id">Mr. Santosh Dahal (Teacher)</option>
                   <option value="mock-staff-profile-id">Mrs. Sita Devkota (Librarian)</option>
@@ -714,40 +714,40 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Basic Salary (NPR) *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Basic Salary (NPR) *</label>
                 <input
                   type="number"
                   value={salBasic}
                   onChange={(e) => setSalBasic(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                   required
                 />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Allowances (NPR)</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Allowances (NPR)</label>
                 <input
                   type="number"
                   value={salAllowances}
                   onChange={(e) => setSalAllowances(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>PF — Provident Fund (NPR)</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>PF — Provident Fund (NPR)</label>
                 <input
                   type="number"
                   placeholder="0"
                   value={salPF}
                   onChange={(e) => setSalPF(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 />
               </div>
 
               {/* ─── Income Tax / TDS with flat/% toggle ─── */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Income Tax / TDS</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Income Tax / TDS</label>
 
                 {/* Mode toggle pills */}
                 <div style={{ display: 'flex', gap: '6px' }}>
@@ -757,8 +757,8 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     style={{
                       padding: '4px 12px', borderRadius: '20px', border: 'none', cursor: 'pointer',
                       fontSize: '0.75rem', fontWeight: 700,
-                      background: salTaxMode === 'FLAT' ? '#6366F1' : '#E2E8F0',
-                      color: salTaxMode === 'FLAT' ? '#fff' : '#475569',
+                      background: salTaxMode === 'FLAT' ? '#6366F1' : 'var(--border-color)',
+                      color: salTaxMode === 'FLAT' ? '#fff' : 'var(--text-muted)',
                       transition: 'all 0.2s'
                     }}
                   >
@@ -770,8 +770,8 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     style={{
                       padding: '4px 12px', borderRadius: '20px', border: 'none', cursor: 'pointer',
                       fontSize: '0.75rem', fontWeight: 700,
-                      background: salTaxMode === 'PERCENT' ? '#6366F1' : '#E2E8F0',
-                      color: salTaxMode === 'PERCENT' ? '#fff' : '#475569',
+                      background: salTaxMode === 'PERCENT' ? '#6366F1' : 'var(--border-color)',
+                      color: salTaxMode === 'PERCENT' ? '#fff' : 'var(--text-muted)',
                       transition: 'all 0.2s'
                     }}
                   >
@@ -787,9 +787,9 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     placeholder="0"
                     value={salTax}
                     onChange={(e) => setSalTax(e.target.value)}
-                    style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem', flex: 1 }}
+                    style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem', flex: 1 }}
                   />
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#64748B', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                     {salTaxMode === 'PERCENT' ? '%' : 'NPR'}
                   </span>
                 </div>
@@ -799,7 +799,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                   <div style={{
                     display: 'inline-flex', alignItems: 'center', gap: '6px',
                     padding: '5px 10px', borderRadius: '20px',
-                    background: '#FEF3C7', border: '1px solid #FDE68A',
+                    background: 'var(--warning-light)', border: '1px solid #FDE68A',
                     fontSize: '0.78rem', fontWeight: 700, color: '#92400E'
                   }}>
                     = NPR {Math.round(parseFloat(salBasic || '0') * (parseFloat(salTax || '0') / 100)).toLocaleString()} deducted
@@ -808,19 +808,19 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Insurance Premium (NPR)</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Insurance Premium (NPR)</label>
                 <input
                   type="number"
                   placeholder="0"
                   value={salInsurance}
                   onChange={(e) => setSalInsurance(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                 />
               </div>
 
               {/* ─── Nepali Pay Period Picker ─── */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', gridColumn: '1 / -1' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Pay Period *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Pay Period *</label>
 
                 {/* Mode toggle */}
                 <div style={{ display: 'flex', gap: '8px', marginBottom: '4px' }}>
@@ -829,8 +829,8 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     onClick={() => setSalPeriodMode('MONTH')}
                     style={{
                       padding: '5px 14px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700,
-                      background: salPeriodMode === 'MONTH' ? 'var(--primary)' : '#E2E8F0',
-                      color: salPeriodMode === 'MONTH' ? '#fff' : '#475569',
+                      background: salPeriodMode === 'MONTH' ? 'var(--primary)' : 'var(--border-color)',
+                      color: salPeriodMode === 'MONTH' ? '#fff' : 'var(--text-muted)',
                       transition: 'all 0.2s'
                     }}
                   >
@@ -841,8 +841,8 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     onClick={() => setSalPeriodMode('RANGE')}
                     style={{
                       padding: '5px 14px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700,
-                      background: salPeriodMode === 'RANGE' ? 'var(--primary)' : '#E2E8F0',
-                      color: salPeriodMode === 'RANGE' ? '#fff' : '#475569',
+                      background: salPeriodMode === 'RANGE' ? 'var(--primary)' : 'var(--border-color)',
+                      color: salPeriodMode === 'RANGE' ? '#fff' : 'var(--text-muted)',
                       transition: 'all 0.2s'
                     }}
                   >
@@ -855,7 +855,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                   <select
                     value={salPeriodMonth}
                     onChange={(e) => setSalPeriodMonth(Number(e.target.value))}
-                    style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 140px' }}
+                    style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 140px' }}
                   >
                     {NEPALI_MONTHS.map((m, i) => (
                       <option key={m} value={i}>{m}</option>
@@ -865,7 +865,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                   <select
                     value={salPeriodYear}
                     onChange={(e) => setSalPeriodYear(Number(e.target.value))}
-                    style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 100px' }}
+                    style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 100px' }}
                   >
                     {BS_YEARS.map((y) => (
                       <option key={y} value={y}>{y} BS</option>
@@ -875,22 +875,22 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                   {/* Date range from / to (only in RANGE mode) */}
                   {salPeriodMode === 'RANGE' && (
                     <>
-                      <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 600, whiteSpace: 'nowrap' }}>Day from</span>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600, whiteSpace: 'nowrap' }}>Day from</span>
                       <select
                         value={salPeriodFromDay}
                         onChange={(e) => setSalPeriodFromDay(e.target.value)}
-                        style={{ padding: '9px 10px', borderRadius: '8px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.85rem', flex: '0 0 80px' }}
+                        style={{ padding: '9px 10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.85rem', flex: '0 0 80px' }}
                       >
                         {Array.from({ length: DAYS_IN_MONTH[salPeriodMonth] }, (_, d) => d + 1).map((d) => (
                           <option key={d} value={String(d)}>{d}</option>
                         ))}
                       </select>
 
-                      <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 600, whiteSpace: 'nowrap' }}>to</span>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600, whiteSpace: 'nowrap' }}>to</span>
                       <select
                         value={salPeriodToDay}
                         onChange={(e) => setSalPeriodToDay(e.target.value)}
-                        style={{ padding: '9px 10px', borderRadius: '8px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.85rem', flex: '0 0 80px' }}
+                        style={{ padding: '9px 10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.85rem', flex: '0 0 80px' }}
                       >
                         <option value="">(end of month)</option>
                         {Array.from({ length: DAYS_IN_MONTH[salPeriodMonth] }, (_, d) => d + 1)
@@ -915,11 +915,11 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Disbursal Status *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Disbursal Status *</label>
                 <select
                   value={salStatus}
                   onChange={(e) => setSalStatus(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', background: '#fff', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--bg-card)', fontSize: '0.85rem' }}
                 >
                   <option value="PAID">PAID / Disbursed</option>
                   <option value="UNPAID">UNPAID / Awaiting</option>
@@ -927,38 +927,38 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               </div>
             </div>
 
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#334155', borderBottom: '1px solid #F1F5F9', paddingBottom: '6px', margin: '12px 0 4px 0' }}>
+            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)', borderBottom: '1px solid #F1F5F9', paddingBottom: '6px', margin: '12px 0 4px 0' }}>
               2. Leave Deduction Settings (Monthly Basis)
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Max Monthly Leaves Allowed *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Max Monthly Leaves Allowed *</label>
                 <input
                   type="number"
                   value={salMaxLeaves}
                   onChange={(e) => setSalMaxLeaves(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                   required
                 />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Actual Leaves Taken *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Actual Leaves Taken *</label>
                 <input
                   type="number"
                   value={salActualLeaves}
                   onChange={(e) => setSalActualLeaves(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                   required
                 />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>Leave Deduction Type *</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>Leave Deduction Type *</label>
                 <select
                   value={salDeductionType}
                   onChange={(e) => setSalDeductionType(e.target.value)}
-                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', background: '#fff', fontSize: '0.85rem' }}
+                  style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--bg-card)', fontSize: '0.85rem' }}
                 >
                   <option value="AUTO_PER_DAY">Per-Day (Basic Salary / {DAYS_IN_MONTH[salPeriodMonth]})</option>
                   <option value="PERCENTAGE">Percentage of Basic Salary</option>
@@ -968,7 +968,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
 
               {salDeductionType !== 'AUTO_PER_DAY' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                     Deduction Value ({salDeductionType === 'PERCENTAGE' ? '%' : 'NPR'}) *
                   </label>
                   <input
@@ -976,7 +976,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     step="any"
                     value={salDeductionValue}
                     onChange={(e) => setSalDeductionValue(e.target.value)}
-                    style={{ padding: '10px', borderRadius: '8px', border: '1px solid #E2E8F0', outline: 'none', fontSize: '0.85rem' }}
+                    style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '0.85rem' }}
                     required
                   />
                 </div>
@@ -993,10 +993,10 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               {/* Toggle row */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
                 <div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#334155' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)' }}>
                     🔄 Auto-Generate Every Month
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                     System will automatically create this salary slip each month
                   </div>
                 </div>
@@ -1015,7 +1015,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     position: 'absolute', top: '4px',
                     left: salAutoGenerate ? '26px' : '4px',
                     width: '20px', height: '20px', borderRadius: '50%',
-                    background: '#fff', boxShadow: '0 1px 4px rgba(0,0,0,0.25)',
+                    background: 'var(--bg-card)', boxShadow: '0 1px 4px rgba(0,0,0,0.25)',
                     transition: 'left 0.25s'
                   }} />
                 </button>
@@ -1024,14 +1024,14 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               {/* Until picker — visible only when toggle is ON */}
               {salAutoGenerate && (
                 <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#4338CA' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--link)' }}>
                     Generate automatically until:
                   </label>
                   <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <select
                       value={salAutoUntilMonth}
                       onChange={(e) => setSalAutoUntilMonth(Number(e.target.value))}
-                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #C7D2FE', background: '#fff', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 140px' }}
+                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #C7D2FE', background: 'var(--bg-card)', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 140px' }}
                     >
                       {NEPALI_MONTHS.map((m, i) => (
                         <option key={m} value={i}>{m}</option>
@@ -1040,7 +1040,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     <select
                       value={salAutoUntilYear}
                       onChange={(e) => setSalAutoUntilYear(Number(e.target.value))}
-                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #C7D2FE', background: '#fff', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 100px' }}
+                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #C7D2FE', background: 'var(--bg-card)', fontSize: '0.85rem', fontWeight: 600, flex: '1 1 100px' }}
                     >
                       {BS_YEARS.map((y) => (
                         <option key={y} value={y}>{y} BS</option>
@@ -1048,13 +1048,13 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                     </select>
                     <div style={{
                       padding: '6px 12px', borderRadius: '20px',
-                      background: '#E0E7FF', fontSize: '0.78rem', fontWeight: 700, color: '#4338CA',
+                      background: '#E0E7FF', fontSize: '0.78rem', fontWeight: 700, color: 'var(--link)',
                       whiteSpace: 'nowrap'
                     }}>
                       Until {NEPALI_MONTHS[salAutoUntilMonth]} {salAutoUntilYear}
                     </div>
                   </div>
-                  <p style={{ fontSize: '0.73rem', color: '#6366F1', margin: 0 }}>
+                  <p style={{ fontSize: '0.73rem', color: 'var(--link)', margin: 0 }}>
                     ℹ️ Leave deductions will default to 0 in auto-generated slips. You can edit them manually.
                   </p>
                 </div>
@@ -1072,7 +1072,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
           <div className={styles.sectionCard}>
             <div className={styles.cardHeader}>
               <h3 className={styles.cardTitle}>
-                <DollarSign size={18} style={{ color: '#6366F1' }} />
+                <DollarSign size={18} style={{ color: 'var(--link)' }} />
                 <span>Active Monthly Auto-Generate Schedules</span>
               </h3>
             </div>
@@ -1100,10 +1100,10 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                       <td style={{ fontSize: '0.8rem' }}>
                         {c.deductionType === 'AUTO_PER_DAY' ? 'Per-Day' : c.deductionType === 'PERCENTAGE' ? `${c.deductionValue}%` : `NPR ${c.deductionValue} flat`}
                       </td>
-                      <td style={{ fontWeight: 700, color: '#6366F1' }}>
+                      <td style={{ fontWeight: 700, color: 'var(--link)' }}>
                         {NEPALI_MONTHS[c.untilMonth]} {c.untilYear}
                       </td>
-                      <td style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                      <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                         {c.lastGeneratedMonth !== null
                           ? `${NEPALI_MONTHS[c.lastGeneratedMonth]} ${c.lastGeneratedYear}`
                           : '—'}
@@ -1116,7 +1116,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                             await fetch(`/api/salaries/auto-config?id=${c.id}`, { method: 'DELETE' });
                             setAutoConfigs(prev => prev.filter(x => x.id !== c.id));
                           }}
-                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', padding: '4px' }}
+                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', padding: '4px' }}
                           title="Cancel auto-generate"
                         >
                           <Trash2 size={16} />
@@ -1141,7 +1141,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               <select
                 value={filterRole}
                 onChange={(e) => setFilterRole(e.target.value)}
-                style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.8rem', fontWeight: 600 }}
+                style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.8rem', fontWeight: 600 }}
               >
                 <option value="ALL">All Categories / Roles</option>
                 <option value="TEACHER">TEACHERS</option>
@@ -1154,7 +1154,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               <select
                 value={filterPeriod}
                 onChange={(e) => setFilterPeriod(e.target.value)}
-                style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.8rem', fontWeight: 600 }}
+                style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.8rem', fontWeight: 600 }}
               >
                 <option value="ALL">All Months / Terms</option>
                 {uniquePeriods.map(p => (
@@ -1165,7 +1165,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#fff', fontSize: '0.8rem', fontWeight: 600 }}
+                style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', fontSize: '0.8rem', fontWeight: 600 }}
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PAID">✅ PAID</option>
@@ -1222,7 +1222,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                       <td style={{ textAlign: 'right' }}>
                         <button
                           onClick={() => handleDeleteSalarySlip(s.id)}
-                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', padding: '4px' }}
+                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', padding: '4px' }}
                           title="Delete salary record"
                         >
                           <Trash2 size={16} />
@@ -1232,7 +1232,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={10} style={{ textAlign: 'center', color: '#9ca3af', padding: '24px' }}>
+                    <td colSpan={10} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '24px' }}>
                       No matching employee payroll files match your active search filters.
                     </td>
                   </tr>
@@ -1269,7 +1269,7 @@ export default function AccountsDashboard({ subPage }: { subPage?: string }) {
           {/* Header */}
           <div className={styles.welcomeSection}>
             <div className={styles.welcomeText}>
-              <h2>Campus Cashier & Billing</h2>
+              <h2>Billing overview</h2>
               <p>Logged in as: <strong>{profile.name}</strong> ({profile.role.replace('_', ' ')})</p>
             </div>
           </div>

@@ -64,9 +64,9 @@
 }
 
 .academicBtn:hover {
-  background: #2563EB;
+  background: var(--secondary);
   color: #ffffff;
-  border-color: #2563EB;
+  border-color: var(--accent-ink);
 }
 
 .academicBtn:hover svg {
@@ -83,8 +83,8 @@
   top: calc(100% + 10px);
   left: 0;
   width: 340px;
-  background: #ffffff;
-  border: 1px solid #E2E8F0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
   z-index: 200;
@@ -103,8 +103,8 @@
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #94A3B8;
-  border-bottom: 1px solid #F1F5F9;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .dropdownGrid {
@@ -122,19 +122,19 @@
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-main);
   text-decoration: none;
   transition: all 0.15s ease;
   cursor: pointer;
 }
 
 .dropdownItem:hover {
-  background: #EFF6FF;
-  color: #2563EB;
+  background: var(--bg-main);
+  color: var(--accent-ink);
 }
 
 .dropdownItem:hover .dropdownIcon {
-  background: #2563EB;
+  background: var(--secondary);
   color: #ffffff;
 }
 
@@ -142,8 +142,8 @@
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: #F1F5F9;
-  color: #64748B;
+  background: var(--border-color);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -168,15 +168,15 @@
 }
 
 .menuBtn:hover {
-  background: #0B1F3A;
+  background: var(--primary);
   color: #ffffff;
-  border-color: #0B1F3A;
+  border-color: var(--accent-ink);
 }
 
 /* Calendar/Date mode toggle */
 .calendarToggle {
   background-color: var(--primary-light);
-  color: var(--primary);
+  color: var(--accent-ink);
   border: 1px solid rgba(79, 70, 229, 0.15);
   font-size: 0.8rem;
   font-weight: 600;
@@ -191,7 +191,7 @@
 }
 
 .calendarToggle:hover {
-  background-color: var(--primary);
+  background-color: var(--accent-ink);
   color: #ffffff;
 }
 
@@ -233,15 +233,15 @@
 }
 
 .profileBtn:hover {
-  border-color: #2563EB;
-  background: #EFF6FF;
+  border-color: var(--accent-ink);
+  background: var(--bg-main);
 }
 
 .profileAvatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0B1F3A 0%, #2563EB 100%);
+  background: #193c32;
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
@@ -280,8 +280,8 @@
   top: calc(100% + 10px);
   right: 0;
   width: 240px;
-  background: #ffffff;
-  border: 1px solid #E2E8F0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
   z-index: 200;
@@ -294,7 +294,7 @@
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: linear-gradient(135deg, #0B1F3A 0%, #2563EB 100%);
+  background: #193c32;
 }
 
 .profileDropdownAvatar {
@@ -332,7 +332,7 @@
 
 .profileDropdownDivider {
   height: 1px;
-  background: #F1F5F9;
+  background: var(--border-color);
   margin: 4px 0;
 }
 
@@ -346,22 +346,28 @@
   border: none;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-main);
   cursor: pointer;
   transition: background 0.15s;
   text-align: left;
 }
 
 .profileDropdownItem:hover {
-  background: #F8FAFC;
-  color: #0B1F3A;
+  background: var(--bg-main);
+  color: var(--accent-ink);
 }
 
 .profileDropdownLogout {
-  color: #EF4444;
+  color: var(--danger);
 }
 
 .profileDropdownLogout:hover {
   background: #FEF2F2;
   color: #DC2626;
 }
+.calendarSwitch { display: inline-flex; padding: 3px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-main); }
+.calendarSwitch button { padding: 5px 9px; background: transparent; border: none; border-radius: inherit; color: var(--text-muted); font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; }
+.calendarSwitch [aria-pressed=true] { background: var(--bg-sidebar); color: #fff; }
+@media(max-width: 900px) { .dateDisplay { display: none; } }
+@media(max-width: 620px) { .profileName { display:none; } .actions,.leftActions { gap: 4px; } .navbar { padding-inline: 8px; } }
+

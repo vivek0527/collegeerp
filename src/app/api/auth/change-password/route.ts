@@ -38,12 +38,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (fallbackMode || !user) {
-      // Demo mode: accept 'Password123' as current password
-      if (currentPassword !== 'Password123') {
-        return NextResponse.json({ error: 'Current password is incorrect (demo mode: use Password123)' }, { status: 401 });
-      }
-      // In demo mode we cannot persist — just acknowledge
-      return NextResponse.json({ success: true, message: 'Password updated successfully (demo mode — not persisted)' });
+      return NextResponse.json({ error: 'Password changes require an active database.' }, { status: 503 });
     }
 
     // 4. Verify current password against hash

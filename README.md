@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Algoeve Digital Campus
 
-## Getting Started
+Algoeve brings student records, family notices, teaching tasks, examinations and college operations into role-specific workspaces. The campus directory groups the 13 roles under Academics, Leadership and Operations.
 
-First, run the development server:
+## Run the local demonstration
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Install Node.js 22 and run the following commands from the repository root.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+~~~powershell
+npm ci
+Copy-Item .env.example .env.local
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+~~~
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Save the generated value as JWT_SECRET in .env.local. Set ERP_DEMO_ENABLED=true and choose your own ERP_DEMO_PASSWORD. Start the app with the following command.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+~~~powershell
+npm run dev -- --hostname 127.0.0.1 --port 3001
+~~~
 
-## Learn More
+Open http://127.0.0.1:3001/login, select a sample role and enter your local demo password. The demo runs in development mode. Sample accounts cover students, families, faculty, college leadership and operational departments.
 
-To learn more about Next.js, take a look at the following resources:
+## Explore the application
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Use the student workspace to review attendance, study materials and exam results.
+- Open the family notice board to read dated announcements. The AD and BS controls change the displayed calendar.
+- Use the Campus Assistant for study questions. The optional inference service lives under services/ai. Student attendance and balance lookups use separate tools.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Implementation
 
-## Deploy on Vercel
+Next.js App Router serves the pages and API routes. React components share navigation, calendar preferences and theme settings. The Prisma schema describes the PostgreSQL data model. The database adapter in this checkout deliberately runs offline, and several modules use sample records or local files. Database-backed workflows and production deployment require further integration and testing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verification
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+~~~powershell
+node --import tsx --test tests/ai-gateway.test.mjs
+npm run build -- --webpack
+~~~

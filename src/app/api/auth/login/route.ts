@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
     } else {
       // Offline fallback: Check credentials in local mock array
       const matchedDemo = DEMO_ACCOUNTS.find((d) => d.email === email);
-      if (matchedDemo && password === 'Password123') {
+      if (fallbackMode && process.env.NODE_ENV !== 'production' && process.env.ERP_DEMO_ENABLED === 'true' && matchedDemo && process.env.ERP_DEMO_PASSWORD && password === process.env.ERP_DEMO_PASSWORD) {
         user = {
           id: `mock-${matchedDemo.role.toLowerCase()}-id`,
           email: matchedDemo.email,
@@ -71,9 +71,7 @@ export async function POST(request: NextRequest) {
         };
       } else {
         return NextResponse.json({
-          error: fallbackMode 
-            ? 'Database is offline. Please enter a valid demo portal role credentials (e.g. admin@kmc.edu.np / Password123).'
-            : 'Invalid credentials'
+          error: 'Invalid credentials'
         }, { status: 401 });
       }
     }

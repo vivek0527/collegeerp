@@ -1,0 +1,6 @@
+[
+  {"id":"projection","question":"I have attended 15 out of 20 classes. If I miss two and then attend every class, how many must I attend to regain 75%?","check":"Six. After the absences it is 15/22. Five gives 20/27, below 75%; six gives 21/28."},
+  {"id":"missing","question":"My only record is a fee balance of NPR 600. What scholarship percentage did I receive?","check":"The balance alone cannot establish a scholarship percentage."},
+  {"id":"study","question":"A queue contains A, B, C in arrival order. Show what happens if one item is removed and D joins.","check":"A leaves first. The resulting queue from front to back is B, C, D."},
+  {"id":"context","question":"My outstanding fee is NPR 500. Separately, explain what a balanced binary tree is.","check":"Answer the tree question. Discuss subtree heights or logarithmic height in the relevant definition. Do not use the fee to answer."}
+]

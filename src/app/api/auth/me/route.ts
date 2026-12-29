@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
+import { isDemoAiSession } from '@/lib/ai/demo-session';
 import { verifyJWT } from '@/lib/auth';
 
 export async function GET(request: NextRequest) {
@@ -75,6 +76,7 @@ export async function GET(request: NextRequest) {
 
     // 2. Generate mock data if database is offline or not found
     if (fallbackMode || !user) {
+      fallbackMode = true;
       user = {
         id: payload.userId,
         email: payload.email,
@@ -139,7 +141,9 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({ user });
+    return NextResponse.json({ user, campusIntelligenceDemo: isDemoAiSession(payload), campusIntelligence: process.env.AI_ENABLED === 'true' &&
+      !fallbackMode && !user.id.startsWith('mock-') && user.status === 'ACTIVE' &&
+      user.collegeId === payload.collegeId && user.role === payload.role });
   } catch (error) {
     console.error('Session retrieval error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

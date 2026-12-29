@@ -145,7 +145,7 @@ export default function ChairpersonDashboard({ subPage }: { subPage?: string }) 
           {/* Header */}
           <div className={styles.welcomeSection}>
             <div className={styles.welcomeText}>
-              <h2>Executive Dashboard</h2>
+              <h2>College overview</h2>
               <p>College performance reviews for: <strong>{profile.name}</strong></p>
             </div>
           </div>

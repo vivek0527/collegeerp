@@ -3,29 +3,31 @@
 /* Reset and Core Variables */
 :root {
   /* Color Tokens - Premium Deep Academic Navy & Royal Blue */
-  --primary: #0B1F3A;
-  --primary-hover: #050e1a;
+  --accent-ink: #175540;
+  --link: #2059a5;
+  --primary: #193c32;
+  --primary-hover: #102e26;
   --primary-light: rgba(11, 31, 58, 0.05);
-  --secondary: #2563EB;
-  --secondary-hover: #1d4ed8;
-  --success: #10B981;
+  --secondary: #35694c;
+  --secondary-hover: #244f39;
+  --success: #226943;
   --success-light: rgba(16, 185, 129, 0.08);
-  --warning: #F59E0B;
+  --warning: #805000;
   --warning-light: rgba(245, 158, 11, 0.08);
-  --danger: #EF4444;
+  --danger: #ae3035;
   --danger-light: rgba(239, 68, 68, 0.08);
 
   /* Light Theme Variables */
-  --bg-main: #F8FAFC;
+  --bg-main: #f6f5ef;
   --bg-card: #FFFFFF;
-  --bg-sidebar: #0B1F3A;
+  --bg-sidebar: #193c32;
   --bg-glass: rgba(255, 255, 255, 0.85);
-  --text-main: #0F172A;
+  --text-main: #1d3029;
   --text-muted: #64748B;
-  --text-light: #94A3B8;
+  --text-light: #59675f;
   --text-sidebar: #94A3B8;
   --text-sidebar-active: #FFFFFF;
-  --border-color: #E2E8F0;
+  --border-color: #d8ded4;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.01);
@@ -39,16 +41,26 @@
 
 /* Dark Theme Toggle Class */
 [data-theme='dark'] {
-  --bg-main: #090d16;
-  --bg-card: #111827;
-  --bg-sidebar: #0b0f19;
-  --bg-glass: rgba(17, 24, 39, 0.7);
+  color-scheme: dark;
+  --accent-ink: #9ae7c4;
+  --link: #a1c8ff;
+  --primary-light: #263d35;
+  --success: #8be3ac;
+  --danger: #ffaca6;
+  --warning: #ffcf87;
+  --success-light: #233b30;
+  --danger-light: #472c30;
+  --warning-light: #43382b;
+  --bg-main: #171b1e;
+  --bg-card: #22272b;
+  --bg-sidebar: #182d29;
+  --bg-glass: rgba(34,39,43,.97);
   --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
-  --text-light: #6b7280;
+  --text-muted: #c4ccc9;
+  --text-light: #aab7b2;
   --text-sidebar: #9ca3af;
   --text-sidebar-active: #ffffff;
-  --border-color: #1f2937;
+  --border-color: #414a49;
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
@@ -174,4 +186,9 @@ button {
 .badge-success { background: var(--success-light); color: var(--success); }
 .badge-danger { background: var(--danger-light); color: var(--danger); }
 .badge-warning { background: var(--warning-light); color: var(--warning); }
-.badge-primary { background: var(--primary-light); color: var(--primary); }
+.badge-primary { background: var(--primary-light); color: var(--accent-ink); }
+
+
+:where(button,a,input,select,textarea):focus-visible { outline:2px solid var(--link); outline-offset:3px; }
+[data-theme='dark'] input::placeholder, [data-theme='dark'] textarea::placeholder { color:var(--text-light); opacity:1; }
+

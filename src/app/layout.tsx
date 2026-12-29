@@ -5,7 +5,7 @@ import { DateProvider } from "@/components/DateContext";
 import { SidebarProvider } from "@/components/SidebarContext";
 
 export const metadata: Metadata = {
-  title: "ORBYA TECH - Digital Campus SaaS Platform",
+  title: "ALGOEVE - Digital Campus SaaS Platform",
   description: "A premium modern college management ERP system supporting multi-role portals and Nepal Bikram Sambat (BS) date conversion.",
 };
 

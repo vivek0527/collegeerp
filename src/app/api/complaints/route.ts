@@ -13,6 +13,11 @@ export async function GET(request: NextRequest) {
 
     let complaints;
 
+    if (payload.role === 'STUDENT' && payload.collegeId === 'mock-college-id' &&
+        payload.userId === 'mock-student-id') {
+      return NextResponse.json({ error: 'Complaint records require a connected college database.' }, { status: 503 });
+    }
+
     if (payload.role === 'STUDENT') {
       // Find the student profile first
       const student = await prisma.student.findUnique({

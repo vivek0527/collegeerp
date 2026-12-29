@@ -51,7 +51,7 @@ function ProfileCard() {
 
   if (!profile) {
     return (
-      <div style={{ textAlign: 'center', padding: '40px', color: '#EF4444', fontWeight: 600 }}>
+      <div style={{ textAlign: 'center', padding: '40px', color: 'var(--danger)', fontWeight: 600 }}>
         Failed to load profile. Please sign in again.
       </div>
     );
@@ -67,7 +67,7 @@ function ProfileCard() {
         const student = profile.studentProfile;
         return (
           <>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
               Academic Profile
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
@@ -85,7 +85,7 @@ function ProfileCard() {
         const parent = profile.parentProfile;
         return (
           <>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
               Parental Details
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '20px' }}>
@@ -95,16 +95,16 @@ function ProfileCard() {
 
             {parent?.students && parent.students.length > 0 && (
               <>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '12px' }}>Associated Students</h4>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '12px' }}>Associated Students</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {parent.students.map((s: any, idx: number) => (
-                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', background: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifySelf: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', background: 'var(--bg-main)', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+                      <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--bg-main)', color: 'var(--link)', display: 'flex', alignItems: 'center', justifySelf: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
                         {s.user?.name ? s.user.name.charAt(0) : 'S'}
                       </div>
                       <div>
-                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0F172A' }}>{s.user?.name}</div>
-                        <div style={{ fontSize: '0.78rem', color: '#64748B' }}>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)' }}>{s.user?.name}</div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                           Roll No: {s.rollNumber} | {s.class?.name || 'N/A'} - {s.class?.section || 'N/A'}
                         </div>
                       </div>
@@ -120,7 +120,7 @@ function ProfileCard() {
         const teacher = profile.teacherProfile;
         return (
           <>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
               Academic & Professional Info
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '20px' }}>
@@ -131,10 +131,10 @@ function ProfileCard() {
 
             {teacher?.subjects && teacher.subjects.length > 0 && (
               <div style={{ marginBottom: '16px' }}>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '8px' }}>Assigned Subjects</h4>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '8px' }}>Assigned Subjects</h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {teacher.subjects.map((sub: any, idx: number) => (
-                    <span key={idx} style={{ display: 'inline-flex', padding: '6px 12px', background: '#EFF6FF', color: '#2563EB', fontSize: '0.8rem', fontWeight: 600, borderRadius: '20px', border: '1px solid rgba(37,99,235,0.1)' }}>
+                    <span key={idx} style={{ display: 'inline-flex', padding: '6px 12px', background: 'var(--bg-main)', color: 'var(--link)', fontSize: '0.8rem', fontWeight: 600, borderRadius: '20px', border: '1px solid rgba(37,99,235,0.1)' }}>
                       {sub.name} ({sub.code})
                     </span>
                   ))}
@@ -144,10 +144,10 @@ function ProfileCard() {
 
             {teacher?.headOfClasses && teacher.headOfClasses.length > 0 && (
               <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '8px' }}>Class Teacher Assignment</h4>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '8px' }}>Class Teacher Assignment</h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {teacher.headOfClasses.map((cls: any, idx: number) => (
-                    <span key={idx} style={{ display: 'inline-flex', padding: '6px 12px', background: '#F0FDF4', color: '#16A34A', fontSize: '0.8rem', fontWeight: 600, borderRadius: '20px', border: '1px solid rgba(22,163,74,0.1)' }}>
+                    <span key={idx} style={{ display: 'inline-flex', padding: '6px 12px', background: 'var(--success-light)', color: 'var(--success)', fontSize: '0.8rem', fontWeight: 600, borderRadius: '20px', border: '1px solid rgba(22,163,74,0.1)' }}>
                       {cls.name} - {cls.section}
                     </span>
                   ))}
@@ -163,7 +163,7 @@ function ProfileCard() {
         if (!staff && profile.role === 'ADMIN') return null;
         return (
           <>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '24px', marginBottom: '16px', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
               Staff Employment Info
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
@@ -188,10 +188,10 @@ function ProfileCard() {
           <User size={22} color="#fff" />
         </div>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.5px' }}>
+          <h1 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.5px' }}>
             My Profile
           </h1>
-          <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748B', fontWeight: 500 }}>
+          <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Manage your personal academic identity details
           </p>
         </div>
@@ -201,8 +201,8 @@ function ProfileCard() {
         {/* Left Side: Avatar Card */}
         <div style={{
           flex: '1 1 300px',
-          background: '#ffffff',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-color)',
           borderRadius: '20px',
           padding: '30px',
           boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
@@ -245,13 +245,13 @@ function ProfileCard() {
             {!avatarSrc && initials}
           </div>
 
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             {profile.name}
           </h2>
           <span style={{
             padding: '4px 12px',
             background: 'rgba(37,99,235,0.08)',
-            color: '#2563EB',
+            color: 'var(--link)',
             fontSize: '0.72rem',
             fontWeight: 700,
             borderRadius: '20px',
@@ -264,16 +264,16 @@ function ProfileCard() {
 
           <div style={{ width: '100%', borderTop: '1px solid #F1F5F9', paddingTop: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem' }}>
-              <span style={{ color: '#64748B', fontWeight: 500 }}>System ID</span>
-              <span style={{ color: '#0F172A', fontWeight: 600, fontFamily: 'monospace' }}>{profile.id.slice(0, 8)}...</span>
+              <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>System ID</span>
+              <span style={{ color: 'var(--text-main)', fontWeight: 600, fontFamily: 'monospace' }}>{profile.id.slice(0, 8)}...</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem' }}>
-              <span style={{ color: '#64748B', fontWeight: 500 }}>Status</span>
+              <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Status</span>
               <span style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
-                color: profile.status === 'ACTIVE' ? '#16A34A' : '#EF4444',
+                color: profile.status === 'ACTIVE' ? 'var(--success)' : 'var(--danger)',
                 fontWeight: 700
               }}>
                 <CheckCircle size={14} />
@@ -286,8 +286,8 @@ function ProfileCard() {
         {/* Right Side: Information details */}
         <div style={{
           flex: '2 1 500px',
-          background: '#ffffff',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-color)',
           borderRadius: '20px',
           padding: '30px',
           boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
@@ -297,7 +297,7 @@ function ProfileCard() {
         }}>
           {/* General Section */}
           <div>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', margin: '0 0 16px 0', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 16px 0', borderBottom: '1px solid #F1F5F9', paddingBottom: '8px' }}>
               General Information
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
@@ -331,12 +331,12 @@ function ProfileCard() {
 function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div style={{ display: 'flex', gap: '12px', padding: '10px', background: '#FAFBFC', borderRadius: '10px', border: '1px solid #F1F5F9' }}>
-      <div style={{ color: '#2563EB', padding: '6px', background: '#EFF6FF', borderRadius: '8px', display: 'flex', alignItems: 'center', alignSelf: 'flex-start' }}>
+      <div style={{ color: 'var(--link)', padding: '6px', background: 'var(--bg-main)', borderRadius: '8px', display: 'flex', alignItems: 'center', alignSelf: 'flex-start' }}>
         {icon}
       </div>
       <div>
-        <div style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.3px', marginBottom: '2px' }}>{label}</div>
-        <div style={{ fontSize: '0.86rem', color: '#0F172A', fontWeight: 700 }}>{value}</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.3px', marginBottom: '2px' }}>{label}</div>
+        <div style={{ fontSize: '0.86rem', color: 'var(--text-main)', fontWeight: 700 }}>{value}</div>
       </div>
     </div>
   );

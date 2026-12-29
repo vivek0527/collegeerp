@@ -1,7 +1,7 @@
 .sidebar {
   width: 260px;
-  background-color: #0B1F3A; /* Deep Academic Navy */
-  color: #94A3B8;
+  background-color: #193c32; /* Deep Academic Navy */
+  color: #b3c4b7;
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -16,7 +16,7 @@
 
 /* Calendar Widget Styles */
 .calendarWidget {
-  background-color: #081629; /* Slightly darker navy background */
+  background-color: #133127; /* Slightly darker navy background */
   padding: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   font-family: monospace;
@@ -38,7 +38,7 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  color: #94A3B8;
+  color: #b3c4b7;
   font-weight: 600;
 }
 
@@ -51,7 +51,7 @@
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   row-gap: 6px;
-  color: #cbd5e1;
+  color: #e1e9db;
 }
 
 .prevMonthDay,
@@ -64,7 +64,7 @@
 }
 
 .activeDay {
-  background-color: #2563EB; /* Royal Academic Blue active day marker */
+  background-color: #407553; /* Royal Academic Blue active day marker */
   color: #ffffff;
   border-radius: 4px;
   font-weight: 700;
@@ -72,8 +72,8 @@
 }
 
 .todayHighlight {
-  border: 1.5px solid #2563EB;
-  color: #2563EB;
+  border: 1.5px solid #407553;
+  color: #407553;
   border-radius: 4px;
   font-weight: 700;
   padding: 1px 0;
@@ -98,7 +98,7 @@
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #94A3B8;
+  color: #b3c4b7;
   font-weight: 700;
   padding: 0 14px;
   margin-bottom: 6px;
@@ -119,7 +119,7 @@
   border-radius: 4px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #94A3B8;
+  color: #b3c4b7;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
@@ -131,7 +131,7 @@
 }
 
 .activeItem {
-  background-color: #2563EB !important; /* Royal Academic Blue active state */
+  background-color: #407553 !important; /* Royal Academic Blue active state */
   color: #ffffff !important;
   font-weight: 600;
 }
@@ -143,7 +143,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background-color: #081629;
+  background-color: #133127;
 }
 
 .userCard {
@@ -181,7 +181,7 @@
 
 .userRole {
   font-size: 0.7rem;
-  color: #94A3B8;
+  color: #b3c4b7;
   text-transform: uppercase;
 }
 
@@ -206,3 +206,41 @@
   background-color: #ef4444;
   color: #ffffff;
 }
+.calendarWidget { margin: 12px 10px 0; border: 1px solid #416457; border-radius: 18px; background: #18372e; padding: 12px; gap: 8px; }
+.calHeader strong { font: 600 1.1rem Georgia, serif; }
+.calendarWidget button { cursor: pointer; font: inherit; color: inherit; border: 0; background: transparent; }
+.calHeader button { border-radius: 50%; width: 30px; height: 30px; font-size: 1.35rem; }
+.calendarTools { display: flex; align-items: center; justify-content: space-between; color: #c6d4ca; font-size: .72rem; }
+.calendarTools button { color: #dcf1c7; text-decoration: underline; text-underline-offset: 3px; }
+.calDaysRow { font-size: .65rem; }
+.calGrid { row-gap: 2px; }
+.calGrid button { min-height: 26px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.calGrid small { display: block; font-size: .6rem; opacity: .85; }
+.calGrid .prevMonthDay { color: #a7b9af; }
+.calGrid .weekendDay, .weekendLabel { color: #edbda2; }
+.calGrid .todayHighlight { box-shadow: inset 0 0 0 1px #bdd49c; color: white; }
+.calGrid [aria-pressed=true] { background: #cfe8ab; color: #18372e; font-weight: 700; }
+.calendarWidget button:hover { box-shadow: inset 0 0 0 1px #94b099; }
+.calendarWidget button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+.menuItem { border-radius: 10px; }
+@media (max-height: 700px) { .sidebar { overflow-y: auto; } .menu { flex: 1 0 auto; } }
+
+
+
+.identity { display:flex; align-items:center; gap:12px; padding:24px 20px 20px; border-bottom:1px solid #435852; color:#f2f7f4; }
+.identity strong,.identity small {display:block;}
+.identity strong {font:600 1.45rem Georgia,serif; letter-spacing:-.04em;}
+.identity small {font-size:.78rem; color:#c1d3ca; text-transform:capitalize;}
+.sidebar {background:#203830; height:100dvh;}
+.menu { min-height:9rem; padding:18px 12px 4px; }
+.groupTitle { opacity:1; color:#c4d4cc; font-size:.68rem; letter-spacing:.09em; }
+.menuItem { color:#e2eae6; }
+.menuItem[aria-current=page] { background:#cde7d8; color:#153629; font-weight:650; }
+.calendarWidget { margin:0 12px 12px; background:#1b3029; }
+@media(max-height:700px){.sidebar {overflow:auto;} .menu {flex:1 0 auto;} }
+
+.sidebar { background:color-mix(in srgb,var(--workspace-tone,#26443c) 44%,#162223); }
+.identity { border-bottom-color:#ffffff2b; }
+.identity > svg { box-sizing:content-box; padding:9px; border-radius:12px; background:#ffffff17; }
+.menuItem[aria-current=page] { background:#f3f1de; color:#273431; }
+.calendarWidget { background:#111d1e55; border-color:#ffffff35; }

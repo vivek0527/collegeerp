@@ -132,7 +132,7 @@ export default function AdminDashboard({ subPage }: { subPage?: string }) {
           onChange={(e) => setSearchQuery(e.target.value)}
           style={{
             padding: '8px 14px',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--border-color)',
             borderRadius: '4px',
             fontSize: '0.85rem',
             flex: 1,
@@ -145,7 +145,7 @@ export default function AdminDashboard({ subPage }: { subPage?: string }) {
           onChange={(e) => setRoleFilter(e.target.value)}
           style={{
             padding: '8px 14px',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--border-color)',
             borderRadius: '4px',
             fontSize: '0.85rem',
             color: '#4b5563',
@@ -186,7 +186,7 @@ export default function AdminDashboard({ subPage }: { subPage?: string }) {
               ))
             ) : (
               <tr>
-                <td colSpan={4} style={{ textAlign: 'center', color: '#9ca3af', padding: '20px' }}>
+                <td colSpan={4} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '20px' }}>
                   No matching campus accounts found.
                 </td>
               </tr>
@@ -323,7 +323,7 @@ export default function AdminDashboard({ subPage }: { subPage?: string }) {
           {/* Header */}
           <div className={styles.welcomeSection}>
             <div className={styles.welcomeText}>
-              <h2>Campus Platform Engine Settings</h2>
+              <h2>College administration</h2>
               <p>Logged in as: <strong>{profile.name}</strong> ({profile.role})</p>
             </div>
           </div>

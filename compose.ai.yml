@@ -1,0 +1,21 @@
+services:
+  inference:
+    image: ollama/ollama
+    volumes:
+      - campus-models:/root/.ollama
+  intelligence:
+    build: ./services/ai
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      AI_INTERNAL_SERVICE_TOKEN: ${AI_INTERNAL_SERVICE_TOKEN:?Set a private service token}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-qwen3:8b}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      AI_PROVIDER_BASE_URL: ${AI_PROVIDER_BASE_URL:-}
+      AI_PROVIDER_TOKEN: ${AI_PROVIDER_TOKEN:-}
+      OLLAMA_BASE_URL: http://inference:11434
+      AI_REQUEST_TIMEOUT_MS: ${AI_REQUEST_TIMEOUT_MS:-60000}
+    depends_on:
+      - inference
+volumes:
+  campus-models:

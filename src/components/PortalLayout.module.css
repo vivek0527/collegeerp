@@ -16,9 +16,19 @@
 }
 
 .content {
-  padding: 30px;
+  padding: clamp(1rem, 2.4vw, 2.5rem);
   flex: 1;
   background-color: var(--bg-main);
+}
+
+.shifted { margin-left: 260px; }
+.scrim { display: none; }
+@media (max-width: 760px) {
+  .shifted { margin-left: 0; }
+  .scrim { display: block; position: fixed; inset: 0; border: 0; background: rgb(12 25 45 / 36%); z-index: 99; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mainWrapper { transition: none; }
 }
 
 /* ── Loading Screen ─────────────── */
@@ -50,3 +60,4 @@
   font-size: 0.95rem;
   font-weight: 500;
 }
+.content {background:linear-gradient(180deg,color-mix(in srgb,var(--workspace-tone,#34574b) 6%,var(--bg-main)),var(--bg-main) 340px);}

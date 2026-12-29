@@ -7,14 +7,14 @@ services:
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres_password
-      POSTGRES_DB: orbya_tech_db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: algoeve_db
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d orbya_tech_db"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d algoeve_db"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -28,8 +28,8 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgresql://postgres:postgres_password@db:5432/orbya_tech_db?schema=public
-      - JWT_SECRET=super_secret_jwt_token_for_orbya_tech_digital_campus_saas
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/algoeve_db?schema=public
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET}
       - NEXT_PUBLIC_APP_URL=http://localhost:3000
       - NODE_ENV=production
     depends_on:
