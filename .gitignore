@@ -41,3 +41,19 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+
+# Local credentials and database exports
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+/credentials/
+/secrets/
+/backups/
+/.claude/
+/.codex/
+CLAUDE.md
